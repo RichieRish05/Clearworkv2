@@ -1226,6 +1226,7 @@ export namespace Prisma {
 
   export type ClientMinAggregateOutputType = {
     id: string | null
+    userId: string | null
     name: string | null
     email: string | null
     createdAt: Date | null
@@ -1234,6 +1235,7 @@ export namespace Prisma {
 
   export type ClientMaxAggregateOutputType = {
     id: string | null
+    userId: string | null
     name: string | null
     email: string | null
     createdAt: Date | null
@@ -1242,6 +1244,7 @@ export namespace Prisma {
 
   export type ClientCountAggregateOutputType = {
     id: number
+    userId: number
     name: number
     email: number
     createdAt: number
@@ -1252,6 +1255,7 @@ export namespace Prisma {
 
   export type ClientMinAggregateInputType = {
     id?: true
+    userId?: true
     name?: true
     email?: true
     createdAt?: true
@@ -1260,6 +1264,7 @@ export namespace Prisma {
 
   export type ClientMaxAggregateInputType = {
     id?: true
+    userId?: true
     name?: true
     email?: true
     createdAt?: true
@@ -1268,6 +1273,7 @@ export namespace Prisma {
 
   export type ClientCountAggregateInputType = {
     id?: true
+    userId?: true
     name?: true
     email?: true
     createdAt?: true
@@ -1349,6 +1355,7 @@ export namespace Prisma {
 
   export type ClientGroupByOutputType = {
     id: string
+    userId: string
     name: string
     email: string | null
     createdAt: Date
@@ -1374,6 +1381,7 @@ export namespace Prisma {
 
   export type ClientSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    userId?: boolean
     name?: boolean
     email?: boolean
     createdAt?: boolean
@@ -1384,6 +1392,7 @@ export namespace Prisma {
 
   export type ClientSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    userId?: boolean
     name?: boolean
     email?: boolean
     createdAt?: boolean
@@ -1392,6 +1401,7 @@ export namespace Prisma {
 
   export type ClientSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    userId?: boolean
     name?: boolean
     email?: boolean
     createdAt?: boolean
@@ -1400,13 +1410,14 @@ export namespace Prisma {
 
   export type ClientSelectScalar = {
     id?: boolean
+    userId?: boolean
     name?: boolean
     email?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ClientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+  export type ClientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
   export type ClientInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     projects?: boolean | Client$projectsArgs<ExtArgs>
     _count?: boolean | ClientCountOutputTypeDefaultArgs<ExtArgs>
@@ -1421,6 +1432,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      userId: string
       name: string
       email: string | null
       createdAt: Date
@@ -1850,6 +1862,7 @@ export namespace Prisma {
    */
   interface ClientFieldRefs {
     readonly id: FieldRef<"Client", 'String'>
+    readonly userId: FieldRef<"Client", 'String'>
     readonly name: FieldRef<"Client", 'String'>
     readonly email: FieldRef<"Client", 'String'>
     readonly createdAt: FieldRef<"Client", 'DateTime'>
@@ -5491,6 +5504,7 @@ export namespace Prisma {
 
   export const ClientScalarFieldEnum: {
     id: 'id',
+    userId: 'userId',
     name: 'name',
     email: 'email',
     createdAt: 'createdAt',
@@ -5642,6 +5656,7 @@ export namespace Prisma {
     OR?: ClientWhereInput[]
     NOT?: ClientWhereInput | ClientWhereInput[]
     id?: UuidFilter<"Client"> | string
+    userId?: UuidFilter<"Client"> | string
     name?: StringFilter<"Client"> | string
     email?: StringNullableFilter<"Client"> | string | null
     createdAt?: DateTimeFilter<"Client"> | Date | string
@@ -5651,6 +5666,7 @@ export namespace Prisma {
 
   export type ClientOrderByWithRelationInput = {
     id?: SortOrder
+    userId?: SortOrder
     name?: SortOrder
     email?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -5660,18 +5676,21 @@ export namespace Prisma {
 
   export type ClientWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    userId_name?: ClientUserIdNameCompoundUniqueInput
     AND?: ClientWhereInput | ClientWhereInput[]
     OR?: ClientWhereInput[]
     NOT?: ClientWhereInput | ClientWhereInput[]
+    userId?: UuidFilter<"Client"> | string
     name?: StringFilter<"Client"> | string
     email?: StringNullableFilter<"Client"> | string | null
     createdAt?: DateTimeFilter<"Client"> | Date | string
     updatedAt?: DateTimeFilter<"Client"> | Date | string
     projects?: ProjectClientListRelationFilter
-  }, "id">
+  }, "id" | "userId_name">
 
   export type ClientOrderByWithAggregationInput = {
     id?: SortOrder
+    userId?: SortOrder
     name?: SortOrder
     email?: SortOrderInput | SortOrder
     createdAt?: SortOrder
@@ -5686,6 +5705,7 @@ export namespace Prisma {
     OR?: ClientScalarWhereWithAggregatesInput[]
     NOT?: ClientScalarWhereWithAggregatesInput | ClientScalarWhereWithAggregatesInput[]
     id?: UuidWithAggregatesFilter<"Client"> | string
+    userId?: UuidWithAggregatesFilter<"Client"> | string
     name?: StringWithAggregatesFilter<"Client"> | string
     email?: StringNullableWithAggregatesFilter<"Client"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Client"> | Date | string
@@ -5872,6 +5892,7 @@ export namespace Prisma {
 
   export type ClientCreateInput = {
     id?: string
+    userId: string
     name: string
     email?: string | null
     createdAt?: Date | string
@@ -5881,6 +5902,7 @@ export namespace Prisma {
 
   export type ClientUncheckedCreateInput = {
     id?: string
+    userId: string
     name: string
     email?: string | null
     createdAt?: Date | string
@@ -5890,6 +5912,7 @@ export namespace Prisma {
 
   export type ClientUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5899,6 +5922,7 @@ export namespace Prisma {
 
   export type ClientUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5908,6 +5932,7 @@ export namespace Prisma {
 
   export type ClientCreateManyInput = {
     id?: string
+    userId: string
     name: string
     email?: string | null
     createdAt?: Date | string
@@ -5916,6 +5941,7 @@ export namespace Prisma {
 
   export type ClientUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5924,6 +5950,7 @@ export namespace Prisma {
 
   export type ClientUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6182,8 +6209,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ClientUserIdNameCompoundUniqueInput = {
+    userId: string
+    name: string
+  }
+
   export type ClientCountOrderByAggregateInput = {
     id?: SortOrder
+    userId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     createdAt?: SortOrder
@@ -6192,6 +6225,7 @@ export namespace Prisma {
 
   export type ClientMaxOrderByAggregateInput = {
     id?: SortOrder
+    userId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     createdAt?: SortOrder
@@ -6200,6 +6234,7 @@ export namespace Prisma {
 
   export type ClientMinOrderByAggregateInput = {
     id?: SortOrder
+    userId?: SortOrder
     name?: SortOrder
     email?: SortOrder
     createdAt?: SortOrder
@@ -6896,6 +6931,7 @@ export namespace Prisma {
 
   export type ClientCreateWithoutProjectsInput = {
     id?: string
+    userId: string
     name: string
     email?: string | null
     createdAt?: Date | string
@@ -6904,6 +6940,7 @@ export namespace Prisma {
 
   export type ClientUncheckedCreateWithoutProjectsInput = {
     id?: string
+    userId: string
     name: string
     email?: string | null
     createdAt?: Date | string
@@ -6963,6 +7000,7 @@ export namespace Prisma {
 
   export type ClientUpdateWithoutProjectsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6971,6 +7009,7 @@ export namespace Prisma {
 
   export type ClientUncheckedUpdateWithoutProjectsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
