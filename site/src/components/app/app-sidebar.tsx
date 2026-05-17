@@ -15,9 +15,11 @@ export async function AppSidebar() {
         .maybeSingle()
     : { data: null };
 
-  const displayName = profile?.full_name ?? user?.email ?? "Account";
-
   return (
-    <AppSidebarClient displayName={displayName} hasProfile={user !== null} />
+    <AppSidebarClient
+      fullName={profile?.full_name ?? null}
+      email={user?.email ?? null}
+      hasProfile={user !== null}
+    />
   );
 }

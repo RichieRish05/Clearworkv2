@@ -3,8 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronsUpDown, FolderKanban, PanelLeft } from "lucide-react";
+import {
+  ChevronsUpDown,
+  CreditCard,
+  FolderKanban,
+  LogOut,
+  PanelLeft,
+  Settings,
+  User2,
+} from "lucide-react";
 
+import { logout } from "@/app/(main)/auth/logout/actions";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Sidebar,
   SidebarContent,
@@ -25,16 +41,20 @@ const NAV_ITEMS = [
 ] as const;
 
 type AppSidebarClientProps = {
-  displayName: string;
+  fullName: string | null;
+  email: string | null;
   hasProfile: boolean;
 };
 
 export function AppSidebarClient({
-  displayName,
+  fullName,
+  email,
   hasProfile,
 }: AppSidebarClientProps) {
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
+
+  const displayName = fullName ?? email ?? "Account";
 
   return (
     <Sidebar
@@ -121,25 +141,90 @@ export function AppSidebarClient({
       </SidebarContent>
 
       {hasProfile && (
-        <SidebarFooter className="gap-2 px-3 pb-3 group-data-[collapsible=icon]:px-1.5">
-          <Link
-            href="/dashboard/account"
-            className={cn(
-              "group flex items-center gap-2.5 rounded-md px-1.5 py-1.5 text-left transition-colors hover:bg-neutral-200/50",
-              pathname === "/dashboard/account" && "bg-neutral-200/70",
-              "group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
-            )}
-          >
-            <div className="relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-violet-500 via-fuchsia-500 to-orange-400 text-[11px] font-semibold text-white">
-              {displayName.charAt(0).toUpperCase()}
-            </div>
-            <span className="flex-1 truncate text-[13px] font-medium text-neutral-900 group-data-[collapsible=icon]:hidden">
-              {displayName}
-            </span>
-            <ChevronsUpDown className="size-3.5 shrink-0 text-neutral-400 transition-colors group-hover:text-neutral-600 group-data-[collapsible=icon]:hidden" />
-          </Link>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <SidebarMenuButton
+                    size="lg"
+                    className="data-[state=open]:bg-neutral-200/70"
+                  >
+                    <Avatar size="sm" />
+                    <span className="flex-1 truncate text-[13px] font-medium text-neutral-900">
+                      {displayName}
+                    </span>
+                    <ChevronsUpDown className="ml-auto size-3.5 shrink-0 text-neutral-400" />
+                  </SidebarMenuButton>
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                  side="top"
+                  align="start"
+                  sideOffset={8}
+                  className="w-64 rounded-xl p-0"
+                >
+                  <div className="flex items-center gap-3 p-3">
+                    <Avatar size="lg" />
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-semibold text-neutral-900">
+                        {displayName}
+                      </span>
+                      {email && fullName && (
+                        <span className="truncate text-xs text-neutral-500">
+                          {email}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <DropdownMenuSeparator className="mx-0" />
+
+                  <div className="p-1">
+                    <DropdownMenuItem asChild>
+                      <Link href="/dashboard/account">
+                        <Settings />
+                        <span>Account</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/dashboard/billing">
+                        <CreditCard />
+                        <span>Billing</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </div>
+
+                  <DropdownMenuSeparator className="mx-0" />
+
+                  <div className="p-1">
+                    <DropdownMenuItem onSelect={() => logout()}>
+                      <LogOut />
+                      <span>Log out</span>
+                    </DropdownMenuItem>
+                  </div>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarFooter>
       )}
     </Sidebar>
+  );
+}
+
+function Avatar({ size }: { size: "sm" | "lg" }) {
+  const sizeClass = size === "sm" ? "size-7" : "size-9";
+  const iconClass = size === "sm" ? "size-4" : "size-5";
+
+  return (
+    <div
+      className={cn(
+        "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-violet-500 via-fuchsia-500 to-orange-400 text-white",
+        sizeClass,
+      )}
+    >
+      <User2 className={iconClass} />
+    </div>
   );
 }
