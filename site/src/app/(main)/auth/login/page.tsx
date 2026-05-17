@@ -4,9 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
-import { Field } from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { GoogleButton } from "@/components/auth/google-button";
 import { login } from "./actions";
+
+const inputClasses =
+  "h-12 rounded-lg border-transparent bg-[#eef1fa] px-4 text-base text-neutral-950 placeholder:text-neutral-500 focus-visible:border-transparent focus-visible:bg-[#e6ebf7] focus-visible:ring-2 focus-visible:ring-[#5b7cba]/40 md:text-base";
 
 export default function LoginPage() {
   const [state, formAction] = useActionState(login, null);
@@ -30,112 +34,109 @@ export default function LoginPage() {
   }, []);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-6 py-16">
-      <Link
-        href="/"
-        className="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full border border-black bg-white px-4 py-2 text-sm shadow-[0_3px_0_0_rgba(0,0,0,1)] transition-transform hover:-translate-y-0.5"
-      >
-        Back home
-      </Link>
-
-      <div className="relative z-10 w-full max-w-md">
-        <div className="flex flex-col items-center text-center">
-          <Image
-            src="/Logo.png"
-            alt="Logo"
-            width={44}
-            height={44}
-            className="mb-6"
-          />
-          <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-neutral-500">
-            Office of Admissions
-          </span>
-          <h1 className="mt-4 font-serif text-[clamp(2.25rem,6vw,3.25rem)] leading-[1.02] tracking-tight text-neutral-950">
-            Welcome{" "}
-            <span className="italic font-normal" style={{ color: "#8c1515" }}>
-              back
-            </span>
-            .
-          </h1>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-700">
-            Sign in to pick up where you left off.
-          </p>
-        </div>
-
-        <form
-          action={formAction}
-          className="mt-10 rounded-3xl border border-black bg-white p-7 shadow-[0_4px_0_0_rgba(0,0,0,1)]"
-        >
-          <Field
-            label="Email"
-            name="email"
-            type="email"
-            placeholder="eleanor@whitaker.co"
-            required
-          />
-          <Field
-            label="Password"
-            name="password"
-            type="password"
-            placeholder="••••••••"
-            required
-          />
-
-          <div className="mt-3 text-right">
-            <Link
-              href="/auth/forgot-password"
-              className="font-mono text-[10px] uppercase tracking-[0.24em] text-neutral-600 underline decoration-neutral-300 underline-offset-4 hover:text-neutral-950 hover:decoration-neutral-950"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
-          {state?.error ? (
-            <p className="mt-4 text-sm text-red-700">{state.error}</p>
-          ) : null}
-          {reset === "success" ? (
-            <p className="mt-4 text-sm text-neutral-700">
-              Your password was updated. Sign in with your new password.
-            </p>
-          ) : null}
-          {hashError ? (
-            <p className="mt-4 text-sm text-red-700">{hashError}</p>
-          ) : null}
-          {oauthError ? (
-            <p className="mt-4 text-sm text-red-700">
-              We couldn't complete the Google sign-in. Please try again.
-            </p>
-          ) : null}
-
-          <button
-            type="submit"
-            className="mt-6 inline-flex w-full items-center justify-center rounded-full border border-black bg-black px-5 py-3 text-sm font-medium text-white shadow-[0_4px_0_0_rgba(0,0,0,1)] transition-transform hover:-translate-y-0.5"
-          >
-            Sign in
-          </button>
-
-          <div className="my-6 flex items-center gap-3">
-            <span className="h-px flex-1 bg-neutral-200" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-neutral-500">
-              or
-            </span>
-            <span className="h-px flex-1 bg-neutral-200" />
-          </div>
-
-          <GoogleButton />
-        </form>
-
-        <p className="mt-8 text-center text-sm text-neutral-700">
-          New here?{" "}
-          <Link
-            href="/auth/signup"
-            className="italic font-serif text-neutral-950 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-950"
-          >
-            create an account
-          </Link>
-          .
-        </p>
+    <div className="w-full max-w-md">
+      <div className="flex flex-col items-center text-center">
+        <Image
+          src="/logo.png"
+          alt="Logo"
+          width={48}
+          height={48}
+          className="mb-6"
+        />
+        <h1 className="text-[clamp(2rem,5vw,2.5rem)] font-semibold tracking-tight text-neutral-950">
+          Welcome back
+        </h1>
       </div>
+
+      <div className="mt-10">
+        <GoogleButton />
+      </div>
+
+      <div className="my-7 flex items-center gap-4">
+        <span className="h-px flex-1 bg-neutral-200" />
+        <span className="text-sm text-neutral-500">Or continue with email</span>
+        <span className="h-px flex-1 bg-neutral-200" />
+      </div>
+
+      <form action={formAction}>
+        <FieldGroup>
+          <Field>
+            <FieldLabel
+              htmlFor="email"
+              className="text-sm font-medium text-neutral-900"
+            >
+              Email
+            </FieldLabel>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              className={inputClasses}
+            />
+          </Field>
+
+          <Field>
+            <div className="flex items-center justify-between">
+              <FieldLabel
+                htmlFor="password"
+                className="text-sm font-medium text-neutral-900"
+              >
+                Password
+              </FieldLabel>
+              <Link
+                href="/auth/forgot-password"
+                className="text-sm text-neutral-700 underline-offset-4 hover:text-neutral-950 hover:underline"
+              >
+                Forgot your password?
+              </Link>
+            </div>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              required
+              placeholder="••••••••"
+              className={inputClasses}
+            />
+          </Field>
+        </FieldGroup>
+
+        {state?.error ? (
+          <p className="mt-4 text-sm text-red-700">{state.error}</p>
+        ) : null}
+        {reset === "success" ? (
+          <p className="mt-4 text-sm text-neutral-700">
+            Your password was updated. Sign in with your new password.
+          </p>
+        ) : null}
+        {hashError ? (
+          <p className="mt-4 text-sm text-red-700">{hashError}</p>
+        ) : null}
+        {oauthError ? (
+          <p className="mt-4 text-sm text-red-700">
+            We couldn&rsquo;t complete the Google sign-in. Please try again.
+          </p>
+        ) : null}
+
+        <button
+          type="submit"
+          className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-lg bg-neutral-900 px-5 text-base font-medium text-white transition-colors hover:bg-neutral-800"
+        >
+          Login
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-neutral-700">
+        Don&rsquo;t have an account?{" "}
+        <Link
+          href="/auth/signup"
+          className="text-neutral-950 underline underline-offset-4 hover:decoration-2"
+        >
+          Sign up
+        </Link>
+      </p>
     </div>
   );
 }

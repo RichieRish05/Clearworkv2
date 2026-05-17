@@ -33,13 +33,29 @@ export function GoogleButton() {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-full border border-neutral-800 bg-transparent px-5 text-[14px] font-medium text-neutral-100 transition-colors hover:border-neutral-700 hover:bg-neutral-900/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
+        className="group relative inline-flex h-12 w-full items-center justify-center gap-3 overflow-hidden rounded-lg bg-[linear-gradient(135deg,#fffaf2_0%,#ffe2cf_35%,#f7ccd5_70%,#dccfe6_100%)] px-5 text-[15px] font-medium text-[#1F1F1F] transition-all duration-300 ease-out hover:-translate-y-px hover:bg-[linear-gradient(135deg,#fffcf6_0%,#ffd1b8_35%,#f3b8c6_70%,#c8b9d9_100%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4285F4] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
-        <Image alt="" height={18} width={18} src="/googleLogo.png" />
-        {loading ? "Authenticating…" : "Continue with Google"}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(120%_80%_at_50%_-30%,rgba(255,255,255,0.9),rgba(255,255,255,0)_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-lg ring-1 ring-inset ring-[rgba(60,80,140,0.10)]"
+        />
+        <Image
+          alt=""
+          height={20}
+          width={20}
+          src="/googleLogo.png"
+          className="relative"
+        />
+        <span className="relative">
+          {loading ? "Authenticating…" : "Continue with Google"}
+        </span>
       </button>
       {error ? (
-        <p className="mt-2 text-[12px] text-red-400/90">{error}</p>
+        <p className="mt-2 text-[12px] text-red-600">{error}</p>
       ) : null}
     </>
   );
