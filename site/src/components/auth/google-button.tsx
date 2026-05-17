@@ -33,11 +33,11 @@ export function GoogleButton() {
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="group relative inline-flex h-12 w-full items-center justify-center gap-3 overflow-hidden rounded-lg bg-[linear-gradient(135deg,#fffaf2_0%,#ffe2cf_35%,#f7ccd5_70%,#dccfe6_100%)] px-5 text-[15px] font-medium text-[#1F1F1F] transition-all duration-300 ease-out hover:-translate-y-px hover:bg-[linear-gradient(135deg,#fffcf6_0%,#ffd1b8_35%,#f3b8c6_70%,#c8b9d9_100%)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4285F4] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className="group relative inline-flex h-12 w-full items-center justify-center gap-3 overflow-hidden rounded-lg bg-[#eef1fa] px-5 text-[15px] font-medium text-[#1F1F1F] transition-all duration-300 ease-out hover:-translate-y-px hover:bg-[#a2beff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4285F4] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(120%_80%_at_50%_-30%,rgba(255,255,255,0.9),rgba(255,255,255,0)_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 rounded-lg bg-[rgba(164,175,255,0.9)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
         <span
           aria-hidden
