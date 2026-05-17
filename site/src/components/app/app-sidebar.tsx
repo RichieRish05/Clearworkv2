@@ -1,4 +1,4 @@
-import { AppSidebarClient } from "@/components/app-sidebar-client";
+import { AppSidebarClient } from "@/components/app/app-sidebar-client";
 import { createClient } from "@/lib/supabase/server";
 
 export async function AppSidebar() {
