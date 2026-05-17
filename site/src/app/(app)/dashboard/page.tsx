@@ -1,9 +1,5 @@
 
 
 export default function Dasboard() {
-  return (
-    <div className="min-h-svh bg-white text-neutral-900 antialiased">
-   
-    </div>
-  );
+  return <div className="min-h-svh text-neutral-900 antialiased" />;
 }
