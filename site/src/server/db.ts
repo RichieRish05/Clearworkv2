@@ -1,7 +1,7 @@
 import { env } from "@/env";
-import { PrismaClient } from "../../generated/prisma";
+import { PrismaClient } from "@generated/prisma/client";
 
-export type { Prisma } from "../../generated/prisma";
+export type { Prisma } from "@generated/prisma/client";
 
 const createPrismaClient = () =>
   new PrismaClient({

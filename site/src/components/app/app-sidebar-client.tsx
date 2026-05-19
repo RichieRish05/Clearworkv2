@@ -37,7 +37,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { label: "Projects", href: "/dashboard/projects", icon: FolderKanban },
+  { label: "Leads", href: "/dashboard/leads", icon: FolderKanban },
 ] as const;
 
 type AppSidebarClientProps = {

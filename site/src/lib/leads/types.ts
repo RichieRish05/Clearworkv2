@@ -1,0 +1,24 @@
+export type LeadStatus =
+  | "new"
+  | "pending_payment"
+  | "awaiting_reply"
+  | "in_communication"
+  | "booking"
+  | "on_hold"
+  | "closed";
+
+export type Client = {
+  id: string;
+  name: string;
+  email: string | null;
+};
+
+export type Lead = {
+  id: string;
+  name: string;
+  status: LeadStatus;
+  totalCents: number | null;
+  currency: string;
+  createdAt: string;
+  clients: Client[];
+};
