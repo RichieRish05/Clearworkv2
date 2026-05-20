@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { useLeads } from "@/lib/leads/use-leads";
+import useLeads from "@/lib/leads/use-leads";
 import { type Lead } from "@/lib/leads/types";
 
 import { StatusPill } from "./status-pill";
@@ -32,7 +32,7 @@ type Props = {
 };
 
 export function LeadsTable({ onAddLead }: Props) {
-  const { leads, isLoading, error } = useLeads();
+  const { leads, loading, error } = useLeads();
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   function toggle(id: string) {
@@ -73,22 +73,22 @@ export function LeadsTable({ onAddLead }: Props) {
           </tr>
         </thead>
         <tbody>
-          {isLoading && <SkeletonRows />}
-          {!isLoading && error && (
+          {loading && <SkeletonRows />}
+          {!loading && error && (
             <tr>
               <td colSpan={5} className="px-4 py-10 text-center text-sm text-destructive">
                 Couldn&apos;t load leads. Try refreshing.
               </td>
             </tr>
           )}
-          {!isLoading && !error && leads.length === 0 && (
+          {!loading && !error && leads.length === 0 && (
             <tr>
               <td colSpan={5} className="px-4 py-12">
                 <EmptyState onAddLead={onAddLead} />
               </td>
             </tr>
           )}
-          {!isLoading &&
+          {!loading &&
             !error &&
             leads.map((lead) => (
               <Row

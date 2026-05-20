@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useLeads } from "@/lib/leads/use-leads";
+import useLeads from "@/lib/leads/use-leads";
 import { type Client } from "@/lib/leads/types";
 
 const MAX_CLIENT_ROWS = 20;
@@ -36,7 +36,7 @@ type Props = {
 };
 
 export function AddLeadDialog({ open, onOpenChange }: Props) {
-  const { mutate } = useLeads();
+  const { refetch } = useLeads();
   const [leadName, setLeadName] = useState("");
   const [rows, setRows] = useState<ClientRow[]>(() => [emptyRow()]);
   const [submit, setSubmit] = useState<SubmitState>({ kind: "idle" });
@@ -123,7 +123,7 @@ export function AddLeadDialog({ open, onOpenChange }: Props) {
       return;
     }
 
-    await mutate();
+    await refetch();
     reset();
     onOpenChange(false);
   }

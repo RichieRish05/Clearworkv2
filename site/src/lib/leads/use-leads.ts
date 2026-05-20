@@ -1,28 +1,29 @@
 "use client";
 
+import axios from "axios";
 import useSWR from "swr";
 
 import { type Lead } from "./types";
 
-export const LEADS_KEY = "/api/leads";
+const fetcher = async (url: string) => {
+  const res = await axios.get<{ leads: Lead[] }>(url);
+  return res.data.leads;
+};
 
-async function leadsFetcher(url: string): Promise<Lead[]> {
-  const res = await fetch(url, { cache: "no-store" });
-  if (res.status === 401) return [];
-  if (!res.ok) throw new Error(`GET ${url} failed: ${res.status}`);
-  const json = (await res.json()) as { leads: Lead[] };
-  return json.leads;
-}
-
-export function useLeads() {
+function useLeads() {
   const { data, error, isLoading, mutate } = useSWR<Lead[]>(
-    LEADS_KEY,
-    leadsFetcher,
+    "/api/leads",
+    fetcher,
   );
+
+  const refetch = () => mutate();
+
   return {
-    leads: data ?? [],
-    isLoading,
-    error: error as Error | undefined,
-    mutate,
+    leads: data || [],
+    loading: isLoading,
+    error,
+    refetch,
   };
 }
+
+export default useLeads;
