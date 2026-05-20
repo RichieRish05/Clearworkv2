@@ -110,10 +110,22 @@ export function AddLeadDialog({ open, onOpenChange }: Props) {
       r.status === "fulfilled" ? r.value : "",
     );
 
+    const [primaryClientId, ...additionalClientIds] = clientIds;
+    if (!primaryClientId) {
+      setSubmit({
+        kind: "error",
+        message: "Add at least one client.",
+      });
+      return;
+    }
     const leadRes = await fetch("/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: trimmedName, clientIds }),
+      body: JSON.stringify({
+        name: trimmedName,
+        primaryClientId,
+        additionalClientIds,
+      }),
     });
     if (!leadRes.ok) {
       setSubmit({

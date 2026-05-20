@@ -132,11 +132,9 @@ function Row({
       </td>
       <td className="py-3">
         <div className="font-medium text-neutral-900">{lead.name}</div>
-        {lead.clients.length > 0 && (
-          <div className="mt-0.5 truncate text-xs text-neutral-500">
-            {lead.clients.map((c) => c.name).join(", ")}
-          </div>
-        )}
+        <div className="mt-0.5 truncate text-xs text-neutral-500">
+          {lead.primaryClient.name}
+        </div>
       </td>
       <td className="py-3 text-neutral-700">
         {DATE_FORMATTER.format(new Date(lead.createdAt))}

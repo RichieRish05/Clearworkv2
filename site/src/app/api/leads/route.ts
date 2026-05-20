@@ -4,11 +4,6 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
-// Lead name + ids of clients that must already exist
-const bodySchema = z.object({
-  name: z.string().trim().min(1).max(200),
-  clientIds: z.array(z.string().uuid()).min(1).max(20),
-});
 
 export async function GET() {
   const supabase = await createClient();
@@ -30,30 +25,24 @@ export async function GET() {
         totalCents: true,
         currency: true,
         createdAt: true,
-        clients: {
-          select: {
-            client: { select: { id: true, name: true, email: true } },
-          },
-        },
+        primaryClient: { select: { id: true, name: true, email: true } },
       },
     });
 
-    const leads = rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      status: row.status,
-      totalCents: row.totalCents,
-      currency: row.currency,
-      createdAt: row.createdAt,
-      clients: row.clients.map(({ client }) => client),
-    }));
-
-    return NextResponse.json({ leads });
+    return NextResponse.json({ leads: rows });
   } catch (err) {
     console.error("GET /api/leads failed:", err);
     return NextResponse.json({ error: "internal_error" }, { status: 500 });
   }
 }
+
+// Lead name + the primary client (required) and any additional clients that
+// should also be attached via the lead_clients join.
+const bodySchema = z.object({
+  name: z.string().trim().min(1).max(200),
+  primaryClientId: z.string().uuid(),
+  additionalClientIds: z.array(z.string().uuid()).max(19).default([]),
+});
 
 export async function POST(req: NextRequest) {
   // Enforce Auth.
@@ -84,14 +73,17 @@ export async function POST(req: NextRequest) {
   }
   const input = parsed.data;
 
-  // Dedup client ids as a sanity check
-  const uniqueIds = Array.from(new Set(input.clientIds));
+  // Primary + additional ids, deduped. Primary is always in the join table too
+  // so the future "manage clients" view can render the full set uniformly.
+  const allIds = Array.from(
+    new Set([input.primaryClientId, ...input.additionalClientIds]),
+  );
 
   // Ownership check: every id must exist AND belong to this user.
   const ownedCount = await db.client.count({
-    where: { id: { in: uniqueIds }, userId: user.id },
+    where: { id: { in: allIds }, userId: user.id },
   });
-  if (ownedCount !== uniqueIds.length) {
+  if (ownedCount !== allIds.length) {
     return NextResponse.json({ error: "client_not_found" }, { status: 404 });
   }
 
@@ -100,7 +92,8 @@ export async function POST(req: NextRequest) {
       data: {
         userId: user.id,
         name: input.name,
-        clients: { create: uniqueIds.map((clientId) => ({ clientId })) },
+        primaryClientId: input.primaryClientId,
+        clients: { create: allIds.map((clientId) => ({ clientId })) },
       },
       select: {
         id: true,
@@ -109,27 +102,11 @@ export async function POST(req: NextRequest) {
         totalCents: true,
         currency: true,
         createdAt: true,
-        // Nested select gives us `{ client: {...} }[]` — we flatten it
-        // below so the API consumer never sees the join structure.
-        clients: {
-          select: {
-            client: { select: { id: true, name: true, email: true } },
-          },
-        },
+        primaryClient: { select: { id: true, name: true, email: true } },
       },
     });
 
-    const lead = {
-      id: created.id,
-      name: created.name,
-      status: created.status,
-      totalCents: created.totalCents,
-      currency: created.currency,
-      createdAt: created.createdAt,
-      clients: created.clients.map(({ client }) => client),
-    };
-
-    return NextResponse.json({ lead }, { status: 201 });
+    return NextResponse.json({ lead: created }, { status: 201 });
   } catch (err) {
     console.error("POST /api/leads failed:", err);
     return NextResponse.json({ error: "internal_error" }, { status: 500 });

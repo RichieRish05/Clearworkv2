@@ -20,5 +20,5 @@ export type Lead = {
   totalCents: number | null;
   currency: string;
   createdAt: string;
-  clients: Client[];
+  primaryClient: Client;
 };
