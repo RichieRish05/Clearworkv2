@@ -10,7 +10,7 @@ export type LeadStatus =
 export type Client = {
   id: string;
   name: string;
-  email: string | null;
+  email: string;
 };
 
 export type Lead = {

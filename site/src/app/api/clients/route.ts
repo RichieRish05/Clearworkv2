@@ -6,13 +6,7 @@ import { db } from "@/server/db";
 
 const postSchema = z.object({
   name: z.string().trim().min(1).max(120),
-  email: z
-    .string()
-    .trim()
-    .max(254)
-    .email()
-    .optional()
-    .or(z.literal("")),
+  email: z.string().trim().min(1).max(254).email(),
 });
 
 export async function GET() {
@@ -50,7 +44,7 @@ export async function POST(req: NextRequest) {
   try {
     json = await req.json();
   } catch {
-    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+    return NextResponse.json({ error: "invalid req body" }, { status: 400 });
   }
 
   const parsed = postSchema.safeParse(json);
@@ -60,18 +54,17 @@ export async function POST(req: NextRequest) {
       { status: 400 },
     );
   }
-  const email =
-    parsed.data.email && parsed.data.email.length > 0
-      ? parsed.data.email
-      : null;
-
   try {
     // Idempotent: hitting POST with the same name returns the existing row
     // instead of erroring on the (userId, name) unique index.
     const client = await db.client.upsert({
       where: { userId_name: { userId: user.id, name: parsed.data.name } },
-      update: email ? { email } : {},
-      create: { userId: user.id, name: parsed.data.name, email },
+      update: { email: parsed.data.email },
+      create: {
+        userId: user.id,
+        name: parsed.data.name,
+        email: parsed.data.email,
+      },
       select: { id: true, name: true, email: true },
     });
     return NextResponse.json({ client });

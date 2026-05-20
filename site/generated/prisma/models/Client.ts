@@ -156,7 +156,7 @@ export type ClientGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type ClientGroupByOutputType = {
   id: string
   name: string
-  email: string | null
+  email: string
   createdAt: Date
   updatedAt: Date
   userId: string
@@ -186,7 +186,7 @@ export type ClientWhereInput = {
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   id?: Prisma.UuidFilter<"Client"> | string
   name?: Prisma.StringFilter<"Client"> | string
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   userId?: Prisma.UuidFilter<"Client"> | string
@@ -198,7 +198,7 @@ export type ClientWhereInput = {
 export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -214,7 +214,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   name?: Prisma.StringFilter<"Client"> | string
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   userId?: Prisma.UuidFilter<"Client"> | string
@@ -226,7 +226,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -241,7 +241,7 @@ export type ClientScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ClientScalarWhereWithAggregatesInput | Prisma.ClientScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Client"> | string
   name?: Prisma.StringWithAggregatesFilter<"Client"> | string
-  email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  email?: Prisma.StringWithAggregatesFilter<"Client"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
   userId?: Prisma.UuidWithAggregatesFilter<"Client"> | string
@@ -250,7 +250,7 @@ export type ClientScalarWhereWithAggregatesInput = {
 export type ClientCreateInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.usersCreateNestedOneWithoutClientsInput
@@ -261,7 +261,7 @@ export type ClientCreateInput = {
 export type ClientUncheckedCreateInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -272,7 +272,7 @@ export type ClientUncheckedCreateInput = {
 export type ClientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.usersUpdateOneRequiredWithoutClientsNestedInput
@@ -283,7 +283,7 @@ export type ClientUpdateInput = {
 export type ClientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -294,7 +294,7 @@ export type ClientUncheckedUpdateInput = {
 export type ClientCreateManyInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -303,7 +303,7 @@ export type ClientCreateManyInput = {
 export type ClientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -311,7 +311,7 @@ export type ClientUpdateManyMutationInput = {
 export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -366,10 +366,6 @@ export type ClientOrderByRelationAggregateInput = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -449,7 +445,7 @@ export type ClientUncheckedUpdateManyWithoutUsersNestedInput = {
 export type ClientCreateWithoutPrimaryForInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.usersCreateNestedOneWithoutClientsInput
@@ -459,7 +455,7 @@ export type ClientCreateWithoutPrimaryForInput = {
 export type ClientUncheckedCreateWithoutPrimaryForInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -485,7 +481,7 @@ export type ClientUpdateToOneWithWhereWithoutPrimaryForInput = {
 export type ClientUpdateWithoutPrimaryForInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.usersUpdateOneRequiredWithoutClientsNestedInput
@@ -495,7 +491,7 @@ export type ClientUpdateWithoutPrimaryForInput = {
 export type ClientUncheckedUpdateWithoutPrimaryForInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -505,7 +501,7 @@ export type ClientUncheckedUpdateWithoutPrimaryForInput = {
 export type ClientCreateWithoutLeadsInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users: Prisma.usersCreateNestedOneWithoutClientsInput
@@ -515,7 +511,7 @@ export type ClientCreateWithoutLeadsInput = {
 export type ClientUncheckedCreateWithoutLeadsInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   userId: string
@@ -541,7 +537,7 @@ export type ClientUpdateToOneWithWhereWithoutLeadsInput = {
 export type ClientUpdateWithoutLeadsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.usersUpdateOneRequiredWithoutClientsNestedInput
@@ -551,7 +547,7 @@ export type ClientUpdateWithoutLeadsInput = {
 export type ClientUncheckedUpdateWithoutLeadsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -561,7 +557,7 @@ export type ClientUncheckedUpdateWithoutLeadsInput = {
 export type ClientCreateWithoutUsersInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   leads?: Prisma.LeadClientCreateNestedManyWithoutClientInput
@@ -571,7 +567,7 @@ export type ClientCreateWithoutUsersInput = {
 export type ClientUncheckedCreateWithoutUsersInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
   leads?: Prisma.LeadClientUncheckedCreateNestedManyWithoutClientInput
@@ -610,7 +606,7 @@ export type ClientScalarWhereInput = {
   NOT?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
   id?: Prisma.UuidFilter<"Client"> | string
   name?: Prisma.StringFilter<"Client"> | string
-  email?: Prisma.StringNullableFilter<"Client"> | string | null
+  email?: Prisma.StringFilter<"Client"> | string
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   userId?: Prisma.UuidFilter<"Client"> | string
@@ -619,7 +615,7 @@ export type ClientScalarWhereInput = {
 export type ClientCreateManyUsersInput = {
   id?: string
   name: string
-  email?: string | null
+  email: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -627,7 +623,7 @@ export type ClientCreateManyUsersInput = {
 export type ClientUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leads?: Prisma.LeadClientUpdateManyWithoutClientNestedInput
@@ -637,7 +633,7 @@ export type ClientUpdateWithoutUsersInput = {
 export type ClientUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leads?: Prisma.LeadClientUncheckedUpdateManyWithoutClientNestedInput
@@ -647,7 +643,7 @@ export type ClientUncheckedUpdateWithoutUsersInput = {
 export type ClientUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -758,7 +754,7 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
-    email: string | null
+    email: string
     createdAt: Date
     updatedAt: Date
     userId: string

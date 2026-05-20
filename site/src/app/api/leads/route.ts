@@ -4,7 +4,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
-
+// TO : DO Make this API paginated for large requests
 export async function GET() {
   const supabase = await createClient();
   const {
@@ -36,16 +36,13 @@ export async function GET() {
   }
 }
 
-// Lead name + the primary client (required) and any additional clients that
-// should also be attached via the lead_clients join.
 const bodySchema = z.object({
   name: z.string().trim().min(1).max(200),
-  primaryClientId: z.string().uuid(),
-  additionalClientIds: z.array(z.string().uuid()).max(19).default([]),
+  clientName: z.string().trim().min(1).max(120),
+  clientEmail: z.string().trim().min(1).max(254).email(),
 });
 
 export async function POST(req: NextRequest) {
-  // Enforce Auth.
   const supabase = await createClient();
   const {
     data: { user },
@@ -54,7 +51,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  // Parse JSON to validate format of request
   let json: unknown;
   try {
     json = await req.json();
@@ -62,8 +58,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "invalid_json" }, { status: 400 });
   }
 
-  // safeParse returns the field-level Zod issues instead of throwing, so the
-  // client can highlight which field broke.
   const parsed = bodySchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json(
@@ -73,37 +67,40 @@ export async function POST(req: NextRequest) {
   }
   const input = parsed.data;
 
-  // Primary + additional ids, deduped. Primary is always in the join table too
-  // so the future "manage clients" view can render the full set uniformly.
-  const allIds = Array.from(
-    new Set([input.primaryClientId, ...input.additionalClientIds]),
-  );
-
-  // Ownership check: every id must exist AND belong to this user.
-  const ownedCount = await db.client.count({
-    where: { id: { in: allIds }, userId: user.id },
-  });
-  if (ownedCount !== allIds.length) {
-    return NextResponse.json({ error: "client_not_found" }, { status: 404 });
-  }
-
   try {
-    const created = await db.lead.create({
-      data: {
-        userId: user.id,
-        name: input.name,
-        primaryClientId: input.primaryClientId,
-        clients: { create: allIds.map((clientId) => ({ clientId })) },
-      },
-      select: {
-        id: true,
-        name: true,
-        status: true,
-        totalCents: true,
-        currency: true,
-        createdAt: true,
-        primaryClient: { select: { id: true, name: true, email: true } },
-      },
+    // Upsert the primary client and create the lead in one transaction so a
+    // failed lead create can't leave a half-touched client behind. The primary
+    // is also added to lead_clients so a future "manage clients" view sees a
+    // uniform set across primary + additional.
+    const created = await db.$transaction(async (tx) => {
+      const client = await tx.client.upsert({
+        where: { userId_name: { userId: user.id, name: input.clientName } },
+        update: { email: input.clientEmail },
+        create: {
+          userId: user.id,
+          name: input.clientName,
+          email: input.clientEmail,
+        },
+        select: { id: true },
+      });
+
+      return tx.lead.create({
+        data: {
+          userId: user.id,
+          name: input.name,
+          primaryClientId: client.id,
+          clients: { create: [{ clientId: client.id }] },
+        },
+        select: {
+          id: true,
+          name: true,
+          status: true,
+          totalCents: true,
+          currency: true,
+          createdAt: true,
+          primaryClient: { select: { id: true, name: true, email: true } },
+        },
+      });
     });
 
     return NextResponse.json({ lead: created }, { status: 201 });

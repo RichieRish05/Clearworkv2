@@ -312,6 +312,10 @@ export type ProfileNullableScalarRelationFilter = {
   isNot?: Prisma.ProfileWhereInput | null
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type ProfileCreateNestedOneWithoutUsersInput = {
   create?: Prisma.XOR<Prisma.ProfileCreateWithoutUsersInput, Prisma.ProfileUncheckedCreateWithoutUsersInput>
   connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutUsersInput

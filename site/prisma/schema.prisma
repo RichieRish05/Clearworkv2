@@ -14,7 +14,7 @@ datasource db {
 model Client {
   id         String       @id @default(uuid()) @db.Uuid
   name       String       @db.VarChar(120)
-  email      String?      @db.VarChar(254)
+  email      String       @db.VarChar(254)
   createdAt  DateTime     @default(now()) @db.Timestamptz(6)
   updatedAt  DateTime     @updatedAt @db.Timestamptz(6)
   userId     String       @db.Uuid
@@ -75,16 +75,7 @@ model Profile {
   @@schema("public")
 }
 
-
-
 /// DO NOT TOUCH TABLES BELOW 
-
-
-
-
-
-
-
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
