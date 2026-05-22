@@ -1,3 +1,5 @@
+import { Fraunces } from "next/font/google";
+
 import { AppSidebar } from "@/components/app/app-sidebar";
 import { GridPattern } from "@/components/ui/grid-pattern";
 import {
@@ -7,6 +9,13 @@ import {
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
+});
+
 export default function AppLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -14,7 +23,7 @@ export default function AppLayout({
     <TooltipProvider>
       <SidebarProvider>
         <AppSidebar />
-        <SidebarInset>
+        <SidebarInset className={fraunces.variable}>
           <GridPattern
             width={56}
             height={56}
