@@ -52,7 +52,7 @@ Three Supabase client constructors, picked by execution context:
 - `src/lib/supabase/client.ts` — `createClient()` for browser/client components.
 - `src/lib/supabase/middleware.ts` — `updateSession()` refreshes the Supabase session cookie and redirects unauthenticated traffic away from any path matching `PROTECTED_PREFIXES` (currently `/dashboard`).
 
-**Route protection runs via `src/proxy.ts` (Next 16's renamed middleware).** `proxy.ts` re-exports `updateSession` against a matcher that excludes `_next/*` and common static assets, so the whole `/dashboard/*` subtree is gated centrally. Most server components still do their own `supabase.auth.getUser()` + `redirect("/auth/login")` belt-and-suspenders check (e.g. `dashboard/leads/page.tsx`); keep that pattern for new authed pages so a failed proxy can't accidentally serve an authed page.
+**Route protection runs via `src/proxy.ts` (Next 16's renamed middleware).** `proxy.ts` re-exports `updateSession` against a matcher that excludes `_next/*` and common static assets, so the whole `/dashboard/*` subtree is gated centrally — by the time a `/dashboard/*` page renders, the user is authenticated. **Don't add a redundant `supabase.auth.getUser()` + `redirect("/auth/login")` check at the top of each page.** If a server component needs the authed user *data* (e.g. to scope a Prisma query by `userId`, or read profile fields), call `supabase.auth.getUser()`, but skip the redirect — the proxy has already gated the request.
 
 Auth mutations are **server actions colocated as `actions.ts`** next to each route (`login/actions.ts`, `signup/actions.ts`, etc.). Forms use `useActionState`. OAuth (Google) goes through `(main)/auth/callback/route.ts` which exchanges the code for a session.
 
