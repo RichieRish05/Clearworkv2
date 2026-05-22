@@ -22,3 +22,9 @@ export type Lead = {
   createdAt: string;
   primaryClient: Client;
 };
+
+export type CreateLeadInput = {
+  name: string;
+  clientName: string;
+  clientEmail: string;
+};

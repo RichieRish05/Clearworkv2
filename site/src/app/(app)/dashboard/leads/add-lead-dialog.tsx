@@ -26,7 +26,7 @@ type Props = {
 };
 
 export function AddLeadDialog({ open, onOpenChange }: Props) {
-  const { refetch } = useLeads();
+  const { createLead } = useLeads();
   const [leadName, setLeadName] = useState("");
   const [clientName, setClientName] = useState("");
   const [clientEmail, setClientEmail] = useState("");
@@ -58,16 +58,13 @@ export function AddLeadDialog({ open, onOpenChange }: Props) {
     }
 
     setSubmit({ kind: "submitting" });
-    const res = await fetch("/api/leads", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    try {
+      await createLead({
         name: trimmedLead,
         clientName: trimmedClientName,
         clientEmail: trimmedClientEmail,
-      }),
-    });
-    if (!res.ok) {
+      });
+    } catch {
       setSubmit({
         kind: "error",
         message: "Could not create lead. Please try again.",
@@ -75,7 +72,6 @@ export function AddLeadDialog({ open, onOpenChange }: Props) {
       return;
     }
 
-    await refetch();
     reset();
     onOpenChange(false);
   }
