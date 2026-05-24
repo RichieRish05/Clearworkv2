@@ -9,28 +9,13 @@ import { type LeadStatus } from "@/lib/leads/types";
 
 import { AddLeadDialog } from "./add-lead-dialog";
 import { LeadsTable } from "./leads-table";
-import { FilterChip, STATUS_ORDER, getStatusMeta } from "./status-pill";
 
-type Filter = LeadStatus | "all";
-
-function formatCurrency(cents: number, currency: string): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(cents / 100);
-}
 
 export function LeadsView() {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [filter, setFilter] = useState<Filter>("all");
   const { leads, loading, error } = useLeads();
 
 
-  const filtered = useMemo(
-    () => (filter === "all" ? leads : leads.filter((l) => l.status === filter)),
-    [leads, filter],
-  );
 
 
   return (
@@ -52,7 +37,7 @@ export function LeadsView() {
       </header>
 
       <LeadsTable
-        leads={filtered}
+        leads={leads}
         loading={loading}
         error={error}
         totalLeads={leads.length}
