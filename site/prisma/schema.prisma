@@ -64,12 +64,13 @@ model LeadClient {
 }
 
 model Profile {
-  id        String   @id @db.Uuid
-  fullName  String   @map("full_name")
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
-  avatarUrl String?  @map("avatar_url")
-  users     users    @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  id              String   @id @db.Uuid
+  fullName        String   @map("full_name")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  avatarUrl       String?  @map("avatar_url")
+  stripeAccountId String?  @map("stripe_account_id")
+  users           users    @relation(fields: [id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@map("profiles")
   @@schema("public")

@@ -8,5 +8,6 @@ export type Profile = {
   email: string | null;
   fullName: string | null;
   avatarUrl: string | null;
+  stripeAccountId: string | null;
   identities: ConnectedIdentity[];
 };

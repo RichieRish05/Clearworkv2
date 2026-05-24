@@ -18,7 +18,7 @@ async function profileFetcher(): Promise<Profile | null> {
 
   const { data } = await supabase
     .from("profiles")
-    .select("full_name, avatar_url")
+    .select("full_name, avatar_url, stripe_account_id")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -35,6 +35,7 @@ async function profileFetcher(): Promise<Profile | null> {
     email: user.email ?? null,
     fullName: data?.full_name ?? null,
     avatarUrl: data?.avatar_url ?? null,
+    stripeAccountId: data?.stripe_account_id ?? null,
     identities,
   };
 }

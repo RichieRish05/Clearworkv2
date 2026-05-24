@@ -9,6 +9,7 @@ import {
   FolderKanban,
   LogOut,
   PanelLeft,
+  Plug,
   Settings,
   User2,
 } from "lucide-react";
@@ -38,6 +39,7 @@ import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { label: "Leads", href: "/dashboard/leads", icon: FolderKanban },
+  { label: "Integrations", href: "/dashboard/integrations", icon: Plug },
 ] as const;
 
 type AppSidebarClientProps = {

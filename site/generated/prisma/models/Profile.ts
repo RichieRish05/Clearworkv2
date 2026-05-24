@@ -30,6 +30,7 @@ export type ProfileMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   avatarUrl: string | null
+  stripeAccountId: string | null
 }
 
 export type ProfileMaxAggregateOutputType = {
@@ -38,6 +39,7 @@ export type ProfileMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   avatarUrl: string | null
+  stripeAccountId: string | null
 }
 
 export type ProfileCountAggregateOutputType = {
@@ -46,6 +48,7 @@ export type ProfileCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   avatarUrl: number
+  stripeAccountId: number
   _all: number
 }
 
@@ -56,6 +59,7 @@ export type ProfileMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   avatarUrl?: true
+  stripeAccountId?: true
 }
 
 export type ProfileMaxAggregateInputType = {
@@ -64,6 +68,7 @@ export type ProfileMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   avatarUrl?: true
+  stripeAccountId?: true
 }
 
 export type ProfileCountAggregateInputType = {
@@ -72,6 +77,7 @@ export type ProfileCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   avatarUrl?: true
+  stripeAccountId?: true
   _all?: true
 }
 
@@ -153,6 +159,7 @@ export type ProfileGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   avatarUrl: string | null
+  stripeAccountId: string | null
   _count: ProfileCountAggregateOutputType | null
   _min: ProfileMinAggregateOutputType | null
   _max: ProfileMaxAggregateOutputType | null
@@ -182,6 +189,7 @@ export type ProfileWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   avatarUrl?: Prisma.StringNullableFilter<"Profile"> | string | null
+  stripeAccountId?: Prisma.StringNullableFilter<"Profile"> | string | null
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }
 
@@ -191,6 +199,7 @@ export type ProfileOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   users?: Prisma.usersOrderByWithRelationInput
 }
 
@@ -203,6 +212,7 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Profile"> | Date | string
   avatarUrl?: Prisma.StringNullableFilter<"Profile"> | string | null
+  stripeAccountId?: Prisma.StringNullableFilter<"Profile"> | string | null
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
 }, "id">
 
@@ -212,6 +222,7 @@ export type ProfileOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  stripeAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProfileCountOrderByAggregateInput
   _max?: Prisma.ProfileMaxOrderByAggregateInput
   _min?: Prisma.ProfileMinOrderByAggregateInput
@@ -226,6 +237,7 @@ export type ProfileScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Profile"> | Date | string
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
+  stripeAccountId?: Prisma.StringNullableWithAggregatesFilter<"Profile"> | string | null
 }
 
 export type ProfileCreateInput = {
@@ -233,6 +245,7 @@ export type ProfileCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   avatarUrl?: string | null
+  stripeAccountId?: string | null
   users: Prisma.usersCreateNestedOneWithoutProfilesInput
 }
 
@@ -242,6 +255,7 @@ export type ProfileUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   avatarUrl?: string | null
+  stripeAccountId?: string | null
 }
 
 export type ProfileUpdateInput = {
@@ -249,6 +263,7 @@ export type ProfileUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   users?: Prisma.usersUpdateOneRequiredWithoutProfilesNestedInput
 }
 
@@ -258,6 +273,7 @@ export type ProfileUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileCreateManyInput = {
@@ -266,6 +282,7 @@ export type ProfileCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   avatarUrl?: string | null
+  stripeAccountId?: string | null
 }
 
 export type ProfileUpdateManyMutationInput = {
@@ -273,6 +290,7 @@ export type ProfileUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileUncheckedUpdateManyInput = {
@@ -281,6 +299,7 @@ export type ProfileUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileCountOrderByAggregateInput = {
@@ -289,6 +308,7 @@ export type ProfileCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  stripeAccountId?: Prisma.SortOrder
 }
 
 export type ProfileMaxOrderByAggregateInput = {
@@ -297,6 +317,7 @@ export type ProfileMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  stripeAccountId?: Prisma.SortOrder
 }
 
 export type ProfileMinOrderByAggregateInput = {
@@ -305,6 +326,7 @@ export type ProfileMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
+  stripeAccountId?: Prisma.SortOrder
 }
 
 export type ProfileNullableScalarRelationFilter = {
@@ -353,6 +375,7 @@ export type ProfileCreateWithoutUsersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   avatarUrl?: string | null
+  stripeAccountId?: string | null
 }
 
 export type ProfileUncheckedCreateWithoutUsersInput = {
@@ -360,6 +383,7 @@ export type ProfileUncheckedCreateWithoutUsersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   avatarUrl?: string | null
+  stripeAccountId?: string | null
 }
 
 export type ProfileCreateOrConnectWithoutUsersInput = {
@@ -383,6 +407,7 @@ export type ProfileUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ProfileUncheckedUpdateWithoutUsersInput = {
@@ -390,6 +415,7 @@ export type ProfileUncheckedUpdateWithoutUsersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -400,6 +426,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   avatarUrl?: boolean
+  stripeAccountId?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -409,6 +436,7 @@ export type ProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   avatarUrl?: boolean
+  stripeAccountId?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -418,6 +446,7 @@ export type ProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   createdAt?: boolean
   updatedAt?: boolean
   avatarUrl?: boolean
+  stripeAccountId?: boolean
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -427,9 +456,10 @@ export type ProfileSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   avatarUrl?: boolean
+  stripeAccountId?: boolean
 }
 
-export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "createdAt" | "updatedAt" | "avatarUrl", ExtArgs["result"]["profile"]>
+export type ProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "createdAt" | "updatedAt" | "avatarUrl" | "stripeAccountId", ExtArgs["result"]["profile"]>
 export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.usersDefaultArgs<ExtArgs>
 }
@@ -451,6 +481,7 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     createdAt: Date
     updatedAt: Date
     avatarUrl: string | null
+    stripeAccountId: string | null
   }, ExtArgs["result"]["profile"]>
   composites: {}
 }
@@ -880,6 +911,7 @@ export interface ProfileFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Profile", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Profile", 'DateTime'>
   readonly avatarUrl: Prisma.FieldRef<"Profile", 'String'>
+  readonly stripeAccountId: Prisma.FieldRef<"Profile", 'String'>
 }
     
 

@@ -136,7 +136,8 @@ export const ProfileScalarFieldEnum = {
   fullName: 'fullName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  avatarUrl: 'avatarUrl'
+  avatarUrl: 'avatarUrl',
+  stripeAccountId: 'stripeAccountId'
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
