@@ -28,3 +28,5 @@ export type CreateLeadInput = {
   clientName: string;
   clientEmail: string;
 };
+
+export type LeadPatch = Partial<Pick<Lead, "name" | "status">>;

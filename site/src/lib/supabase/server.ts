@@ -22,7 +22,7 @@ export const createClient = cache(async () => {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Called from a Server Component — middleware refreshes sessions.
+            // Called from a Server Component - middleware refreshes sessions.
           }
         },
       },

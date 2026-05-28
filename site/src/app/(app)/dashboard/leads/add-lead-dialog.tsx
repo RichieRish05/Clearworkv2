@@ -39,7 +39,7 @@ export function AddLeadDialog({ open, onOpenChange }: Props) {
     setSubmit({ kind: "idle" });
   }
 
-  async function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.SubmitEvent) {
     event.preventDefault();
     const trimmedLead = leadName.trim();
     const trimmedClientName = clientName.trim();

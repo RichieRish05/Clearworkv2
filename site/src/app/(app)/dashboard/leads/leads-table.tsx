@@ -13,9 +13,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { type Lead } from "@/lib/leads/types";
+import { type Lead, type LeadStatus } from "@/lib/leads/types";
 
-import { StatusDot, getStatusMeta } from "./status-pill";
+import { LeadRowActions } from "./lead-row-actions";
+import { StatusPicker } from "./status-picker";
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -43,6 +44,9 @@ type Props = {
   error: unknown;
   totalLeads: number;
   onAddLead: () => void;
+  onEdit: (lead: Lead) => void;
+  onArchive: (id: string) => void;
+  onStatusChange: (id: string, status: LeadStatus) => void;
 };
 
 export function LeadsTable({
@@ -51,6 +55,9 @@ export function LeadsTable({
   error,
   totalLeads,
   onAddLead,
+  onEdit,
+  onArchive,
+  onStatusChange,
 }: Props) {
   const showEmptyCard =
     !loading && !error && leads.length === 0 && totalLeads === 0;
@@ -71,7 +78,11 @@ export function LeadsTable({
             <TableHead className={cn(HEAD_CLS, "pl-5")}>Name</TableHead>
             <TableHead className={HEAD_CLS}>Date</TableHead>
             <TableHead className={HEAD_CLS}>Age</TableHead>
-            <TableHead className={cn(HEAD_CLS, "pr-5")}>Status</TableHead>
+            <TableHead className={HEAD_CLS}>Primary Client</TableHead>
+            <TableHead className={HEAD_CLS}>Status</TableHead>
+            <TableHead className={cn(HEAD_CLS, "w-[1%] pr-3")}>
+              <span className="sr-only">Actions</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -79,7 +90,7 @@ export function LeadsTable({
           {!loading && Boolean(error) && (
             <TableRow className="hover:bg-transparent">
               <TableCell
-                colSpan={4}
+                colSpan={6}
                 className="px-5 py-12 text-center text-sm text-destructive"
               >
                 Couldn&apos;t load leads. Try refreshing.
@@ -88,7 +99,7 @@ export function LeadsTable({
           )}
           {!loading && !error && leads.length === 0 && totalLeads > 0 && (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={4} className="px-5 py-12 text-center">
+              <TableCell colSpan={6} className="px-5 py-12 text-center">
                 <div className="text-sm font-medium text-neutral-700">
                   No leads here
                 </div>
@@ -100,35 +111,44 @@ export function LeadsTable({
           )}
           {!loading &&
             !error &&
-            leads.map((lead) => <Row key={lead.id} lead={lead} />)}
+            leads.map((lead) => (
+              <Row
+                key={lead.id}
+                lead={lead}
+                onEdit={onEdit}
+                onArchive={onArchive}
+                onStatusChange={onStatusChange}
+              />
+            ))}
         </TableBody>
       </Table>
     </div>
   );
 }
 
-function Row({ lead }: { lead: Lead }) {
+function Row({
+  lead,
+  onEdit,
+  onArchive,
+  onStatusChange,
+}: {
+  lead: Lead;
+  onEdit: (lead: Lead) => void;
+  onArchive: (id: string) => void;
+  onStatusChange: (id: string, status: LeadStatus) => void;
+}) {
   const days = ageInDays(lead.createdAt);
-  const meta = getStatusMeta(lead.status);
   return (
     <TableRow className="border-neutral-100 transition-colors hover:bg-neutral-50/60">
-      <TableCell
-        className={cn("border-l-[3px] py-4 pl-5 align-top", meta.stripe)}
-      >
+      <TableCell className="py-4 pl-5 align-middle">
         <div className="font-display text-[15px] leading-tight font-medium tracking-tight text-neutral-900">
           {lead.name}
         </div>
-        <div className="mt-1 text-xs text-neutral-500">
-          <span className="font-display text-[13px] italic text-neutral-400">
-            for
-          </span>{" "}
-          <span>{lead.primaryClient.name}</span>
-        </div>
       </TableCell>
-      <TableCell className="py-4 align-top text-sm tabular-nums text-neutral-700">
+      <TableCell className="py-4 align-middle text-sm tabular-nums text-neutral-700">
         {DATE_FORMATTER.format(new Date(lead.createdAt))}
       </TableCell>
-      <TableCell className="py-4 align-top">
+      <TableCell className="py-4 align-middle">
         <div className="flex items-center gap-2 text-sm">
           <span className="tabular-nums text-neutral-700">
             {formatAge(days)}
@@ -136,8 +156,24 @@ function Row({ lead }: { lead: Lead }) {
           <UrgencyDot days={days} />
         </div>
       </TableCell>
-      <TableCell className="py-4 pr-5 align-top">
-        <StatusDot status={lead.status} />
+      <TableCell className="py-4 align-middle">
+        <div className="text-sm text-neutral-900">{lead.primaryClient.name}</div>
+        <div className="text-xs text-neutral-500">
+          {lead.primaryClient.email}
+        </div>
+      </TableCell>
+      <TableCell className="py-4 align-middle">
+        <StatusPicker
+          status={lead.status}
+          onChange={(next) => onStatusChange(lead.id, next)}
+        />
+      </TableCell>
+      <TableCell className="w-[1%] py-4 pr-3 text-right align-middle">
+        <LeadRowActions
+          lead={lead}
+          onEdit={() => onEdit(lead)}
+          onArchive={() => onArchive(lead.id)}
+        />
       </TableCell>
     </TableRow>
   );
@@ -171,9 +207,8 @@ function SkeletonRows() {
           key={i}
           className="border-neutral-100 hover:bg-transparent"
         >
-          <TableCell className="border-l-[3px] border-l-neutral-100 py-4 pl-5">
+          <TableCell className="py-4 pl-5">
             <Skeleton className="h-4 w-44" />
-            <Skeleton className="mt-2 h-3 w-28" />
           </TableCell>
           <TableCell className="py-4">
             <Skeleton className="h-4 w-24" />
@@ -181,8 +216,15 @@ function SkeletonRows() {
           <TableCell className="py-4">
             <Skeleton className="h-4 w-16" />
           </TableCell>
-          <TableCell className="py-4 pr-5">
+          <TableCell className="py-4">
+            <Skeleton className="h-4 w-40" />
+            <Skeleton className="mt-2 h-3 w-32" />
+          </TableCell>
+          <TableCell className="py-4">
             <Skeleton className="h-4 w-28" />
+          </TableCell>
+          <TableCell className="w-[1%] py-4 pr-3">
+            <Skeleton className="ml-auto size-7 rounded-md" />
           </TableCell>
         </TableRow>
       ))}
