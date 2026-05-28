@@ -1,19 +1,18 @@
 import { AppSidebarClient } from "@/components/app/app-sidebar-client";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
 
 export async function AppSidebar() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
+  const supabase = user ? await createClient() : null;
 
-  const { data: profile } = user
-    ? await supabase
-        .from("profiles")
-        .select("full_name")
-        .eq("id", user.id)
-        .maybeSingle()
-    : { data: null };
+  const { data: profile } =
+    user && supabase
+      ? await supabase
+          .from("profiles")
+          .select("full_name")
+          .eq("id", user.id)
+          .maybeSingle()
+      : { data: null };
 
   return (
     <AppSidebarClient

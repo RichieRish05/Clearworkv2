@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/supabase/server";
 
 export async function updateDisplayName(
   fullName: string,
@@ -12,12 +12,10 @@ export async function updateDisplayName(
   if (trimmed.length > 80)
     return { error: "Name must be 80 characters or fewer." };
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
   if (!user) return { error: "You are not signed in." };
 
+  const supabase = await createClient();
   const { error } = await supabase
     .from("profiles")
     .update({ full_name: trimmed })

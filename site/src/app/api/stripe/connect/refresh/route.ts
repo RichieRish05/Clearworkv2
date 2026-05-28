@@ -2,17 +2,16 @@ import { NextResponse } from "next/server";
 
 import { env } from "@/env";
 import { stripe } from "@/lib/stripe/server";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
 // Stripe redirects the user here when an Account Link expires or is revisited.
 // Mint a fresh Account Link for the user's existing connected account and
 // 302 them into it so onboarding can resume without a dead end.
 export async function GET() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // This route is not under /dashboard so proxy.ts doesn't gate it — the
+  // inline check is load-bearing for users with stale/missing sessions.
+  const user = await getCurrentUser();
   if (!user) {
     return NextResponse.redirect(`${env.NEXT_PUBLIC_SITE_URL}/auth/login`);
   }
