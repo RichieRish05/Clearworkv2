@@ -24,7 +24,7 @@ export async function GET() {
     });
     if (!profile?.stripeAccountId) {
       return NextResponse.redirect(
-        `${env.NEXT_PUBLIC_SITE_URL}/dashboard/integrations?stripe=error`,
+        `${env.NEXT_PUBLIC_SITE_URL}/dashboard?stripe=error`,
       );
     }
 
@@ -32,14 +32,14 @@ export async function GET() {
       account: profile.stripeAccountId,
       type: "account_onboarding",
       refresh_url: `${env.NEXT_PUBLIC_SITE_URL}/api/stripe/connect/refresh`,
-      return_url: `${env.NEXT_PUBLIC_SITE_URL}/dashboard/integrations?stripe=connected`,
+      return_url: `${env.NEXT_PUBLIC_SITE_URL}/dashboard?stripe=connected`,
     });
 
     return NextResponse.redirect(link.url);
   } catch (err) {
     console.error("GET /api/stripe/connect/refresh failed:", err);
     return NextResponse.redirect(
-      `${env.NEXT_PUBLIC_SITE_URL}/dashboard/integrations?stripe=error`,
+      `${env.NEXT_PUBLIC_SITE_URL}/dashboard?stripe=error`,
     );
   }
 }

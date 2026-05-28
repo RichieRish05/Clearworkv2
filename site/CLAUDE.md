@@ -88,7 +88,7 @@ Both `api/leads/route.ts` and `api/clients/route.ts` follow the same shape — m
 
 Client-side reads use SWR keyed by the API path:
 
-- `src/lib/leads/use-leads.ts` exports `useLeads()` keyed on `LEADS_KEY = "/api/leads"`. The fetcher passes `cache: "no-store"` and returns `[]` on `401`. Mutations (`AddLeadDialog`) call `mutate()` to revalidate.
+- `src/lib/leads/use-leads.ts` default-exports `useLeads()` keyed on `"/api/leads"`. The fetcher and `createLead` mutation both use `axios` (see the HTTP client convention below); after a successful POST, `createLead` calls `mutate()` to revalidate.
 - `src/lib/profile/use-profile.ts` mirrors this for `/api/profile` style reads.
 
 Domain types live alongside the hooks (`src/lib/leads/types.ts`). These types are the contract the API routes flatten *into*, not Prisma's generated types — keep them in sync manually when you change the schema.
@@ -107,6 +107,8 @@ Domain types live alongside the hooks (`src/lib/leads/types.ts`). These types ar
 ## Conventions
 
 **Server vs. client split.** When a component renders user/DB data *and* needs interactivity, default to a Server Component shell that does the data fetch and renders a `"use client"` child for the interactive subtree. Do not mark the whole component `"use client"` if only part of it needs it. For first-paint data, prefer server-side `createClient()` (`src/lib/supabase/server.ts`) over the client SWR hook.
+
+**HTTP client.** Use `axios` for all client-side HTTP requests against our own API routes — SWR fetchers, button click handlers, anything in `"use client"` code. Don't use the native `fetch` API. Axios parses JSON automatically, throws on non-2xx so error handling collapses into a single `catch`, and gives one place to add interceptors/retries later. `import axios from "axios"`. (Supabase reads from the browser still go through the Supabase JS client, and writes to the user's own profile still go through server actions — axios is specifically for hitting our `/api/*` routes from the browser.)
 
 **Sidebar primitives.** Inside the shadcn `Sidebar`, structure interactive rows as `SidebarMenu > SidebarMenuItem > SidebarMenuButton` rather than raw `<button>`/`<a>`. For dropdown triggers inside the sidebar, use `<DropdownMenuTrigger asChild><SidebarMenuButton>…</SidebarMenuButton></DropdownMenuTrigger>` (do not pass `tooltip` to a `SidebarMenuButton` wrapped in `asChild` — it breaks pass-through). For nav links, use `<SidebarMenuButton asChild><Link …></SidebarMenuButton>`. Use the `size` prop (`sm` / `default` / `lg`) instead of hand-rolling heights.
 

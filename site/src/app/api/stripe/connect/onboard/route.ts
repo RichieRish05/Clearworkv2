@@ -41,7 +41,7 @@ export async function POST() {
       account: accountId,
       type: "account_onboarding",
       refresh_url: `${env.NEXT_PUBLIC_SITE_URL}/api/stripe/connect/refresh`,
-      return_url: `${env.NEXT_PUBLIC_SITE_URL}/dashboard/integrations?stripe=connected`,
+      return_url: `${env.NEXT_PUBLIC_SITE_URL}/dashboard?stripe=connected`,
     });
 
     return NextResponse.json({ url: link.url });

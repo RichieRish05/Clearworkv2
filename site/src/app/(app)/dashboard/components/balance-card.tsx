@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Clock } from "lucide-react";
 
 import { stripe } from "@/lib/stripe/server";
 import { createClient } from "@/lib/supabase/server";
@@ -28,7 +27,12 @@ async function loadBalanceState(userId: string): Promise<BalanceState> {
   if (!profile?.stripeAccountId) return fallback;
 
   try {
-    const account = await stripe.accounts.retrieve(profile.stripeAccountId);
+    const [account, balance] = await Promise.all([
+      stripe.accounts.retrieve(profile.stripeAccountId),
+      stripe.balance.retrieve(undefined, {
+        stripeAccount: profile.stripeAccountId,
+      }),
+    ]);
     const authorized = Boolean(
       account.details_submitted &&
         account.charges_enabled &&
@@ -36,9 +40,6 @@ async function loadBalanceState(userId: string): Promise<BalanceState> {
     );
     if (!authorized) return fallback;
 
-    const balance = await stripe.balance.retrieve(undefined, {
-      stripeAccount: profile.stripeAccountId,
-    });
     const primary = balance.available[0];
     return {
       authorized: true,
@@ -72,7 +73,7 @@ export async function BalanceCard() {
   return (
     <section className="w-full max-w-sm">
       <div className="rounded-3xl bg-white p-3 ring-1 ring-neutral-200">
-        <div className="relative flex h-44 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-white via-cyan-50 to-blue-50 p-5 ring-1 ring-cyan-100/60">
+        <div className="relative flex h-44 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-blue-200 via-purple-100 to-purple-300 p-5 ring-1 ring-cyan-100/60">
           <div className="flex items-start justify-between">
             <Image
               src="/logo.png"
@@ -94,11 +95,6 @@ export async function BalanceCard() {
               {formatted}
             </div>
           </div>
-        </div>
-
-        <div className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-700">
-          <Clock className="size-3.5 text-neutral-500" />
-          Payout History
         </div>
 
         <BalanceCardActions authorized={authorized} />
