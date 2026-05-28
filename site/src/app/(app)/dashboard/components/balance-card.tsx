@@ -35,8 +35,8 @@ async function loadBalanceState(userId: string): Promise<BalanceState> {
     ]);
     const authorized = Boolean(
       account.details_submitted &&
-        account.charges_enabled &&
-        account.payouts_enabled,
+      account.charges_enabled &&
+      account.payouts_enabled,
     );
     if (!authorized) return fallback;
 
@@ -91,21 +91,12 @@ export async function BalanceCard() {
             <div className="text-[10px] font-medium tracking-[0.18em] text-neutral-400 uppercase">
               Balance
             </div>
-            <div className="mt-1 font-display text-4xl font-medium tracking-tight text-neutral-900">
+            <div className="font-display mt-1 text-4xl font-medium tracking-tight text-neutral-900">
               {formatted}
             </div>
           </div>
         </div>
-
         <BalanceCardActions authorized={authorized} />
-
-        <p className="mt-2 text-center text-xs text-neutral-400">
-          {authorized
-            ? amountCents === 0
-              ? "You have no money to withdraw"
-              : "Available to withdraw"
-            : "Connect Stripe to start receiving payments"}
-        </p>
       </div>
     </section>
   );

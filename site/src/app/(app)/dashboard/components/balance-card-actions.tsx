@@ -16,7 +16,9 @@ export function BalanceCardActions({ authorized }: BalanceCardActionsProps) {
 
   async function handleClick() {
     setPending(true);
-    const endpoint = authorized ? "/api/stripe/connect/login" : "/api/stripe/connect/onboard";
+    const endpoint = authorized
+      ? "/api/stripe/connect/login"
+      : "/api/stripe/connect/onboard";
     try {
       const { data } = await axios.post<{ url?: string }>(endpoint);
       if (data.url) {
@@ -39,7 +41,11 @@ export function BalanceCardActions({ authorized }: BalanceCardActionsProps) {
         "mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-neutral-800 text-sm font-medium text-white transition-colors hover:bg-neutral-900 disabled:cursor-not-allowed disabled:opacity-70",
       )}
     >
-      {pending ? <Loader2 className="size-4 animate-spin" /> : <Wallet className="size-4" />}
+      {pending ? (
+        <Loader2 className="size-4 animate-spin" />
+      ) : (
+        <Wallet className="size-4" />
+      )}
       <div>{authorized ? "Withdraw with" : "Connect with"}</div>
       <Image
         src="/whiteStripeLogo.png"
