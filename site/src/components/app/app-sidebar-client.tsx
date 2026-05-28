@@ -7,6 +7,7 @@ import {
   ChevronsUpDown,
   CreditCard,
   FolderKanban,
+  Home,
   LogOut,
   PanelLeft,
   Plug,
@@ -38,6 +39,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
+  { label: "Home", href: "/dashboard", icon: Home },
   { label: "Leads", href: "/dashboard/leads", icon: FolderKanban },
   { label: "Integrations", href: "/dashboard/integrations", icon: Plug },
 ] as const;
@@ -65,7 +67,7 @@ export function AppSidebarClient({
       className={cn(
         "**:data-[slot=sidebar-inner]:rounded-2xl",
         "**:data-[slot=sidebar-inner]:bg-white",
-        "**:data-[slot=sidebar-inner]:shadow-[0_4px_24px_-6px_rgb(15_23_42/0.08),0_2px_8px_-2px_rgb(15_23_42/0.04)]",
+        "**:data-[slot=sidebar-inner]:shadow-none",
         "**:data-[slot=sidebar-inner]:ring-neutral-200/70",
       )}
     >
@@ -115,8 +117,10 @@ export function AppSidebarClient({
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive =
-                  pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`);
+                  item.href === "/dashboard"
+                    ? pathname === item.href
+                    : pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
 
                 return (
                   <SidebarMenuItem key={item.href}>
