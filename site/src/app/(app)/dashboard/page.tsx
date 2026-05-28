@@ -1,4 +1,4 @@
-import { BalanceCard } from "./components/balance-card";
+import { BalanceCard } from "./balance-card";
 
 export default function Dashboard() {
   return (
