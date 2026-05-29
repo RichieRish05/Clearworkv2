@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { HelpCircle, Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import useLeads from "@/lib/leads/use-leads";
 import { type Lead } from "@/lib/leads/types";
 
-import { AddLeadDialog } from "./add-lead-dialog";
-import { EditLeadDialog } from "./edit-lead-dialog";
+import { AddLeadDialog, EditLeadDialog } from "./lead-dialogs";
 import { LeadsTable } from "./leads-table";
 
 export function LeadsView() {
@@ -17,21 +15,29 @@ export function LeadsView() {
   const { leads, loading, error, updateLead, archiveLead } = useLeads();
 
   return (
-    <div className="flex flex-col gap-7 p-6 lg:p-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-4xl leading-none font-medium tracking-tight text-neutral-900 lg:text-5xl">
+    <div className="font-rounded bg-leads-surface flex min-h-full flex-col gap-8 p-6 lg:p-12">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-5">
+          <h1 className="text-leads-text-strong text-4xl font-extrabold tracking-tight lg:text-5xl">
             Leads
           </h1>
+          <button
+            type="button"
+            onClick={() => setDialogOpen(true)}
+            className="bg-leads-accent hover:bg-leads-accent-hover inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold tracking-[0.18em] text-white uppercase shadow-sm transition-colors"
+          >
+            <Plus className="size-4" strokeWidth={2.5} />
+            Add new
+          </button>
         </div>
 
-        <Button
-          onClick={() => setDialogOpen(true)}
-          className="h-9 gap-1.5 rounded-full bg-teal-600 px-4 text-sm font-medium text-white shadow-sm hover:bg-teal-700"
+        <button
+          type="button"
+          className="text-leads-text-muted hover:text-leads-accent inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
         >
-          <Plus className="size-4" />
-          Add new lead
-        </Button>
+          <HelpCircle className="text-leads-accent size-4" strokeWidth={2.25} />
+          Get Help
+        </button>
       </header>
 
       <LeadsTable
