@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   Archive,
   Check,
@@ -20,7 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { type Lead, type LeadStatus } from "@/lib/leads/types";
+import { type Lead, type LeadStatus, type SortDir } from "@/lib/leads/types";
 
 type ChipMeta = {
   label: string;
@@ -104,13 +104,13 @@ function formatAge(days: number): string {
   return `${days} days old`;
 }
 
-type SortDir = "asc" | "desc";
-
 type Props = {
   leads: Lead[];
   loading: boolean;
   error: unknown;
   totalLeads: number;
+  ageSort: SortDir;
+  onAgeSortChange: (next: SortDir | ((prev: SortDir) => SortDir)) => void;
   onAddLead: () => void;
   onEdit: (lead: Lead) => void;
   onArchive: (id: string) => void;
@@ -122,29 +122,19 @@ export function LeadsTable({
   loading,
   error,
   totalLeads,
+  ageSort,
+  onAgeSortChange,
   onAddLead,
   onEdit,
   onArchive,
   onStatusChange,
 }: Props) {
-  const [ageSort, setAgeSort] = useState<SortDir>("desc");
   const [selected, setSelected] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
 
-  const sortedLeads = useMemo(() => {
-    const copy = [...leads];
-    copy.sort((a, b) => {
-      const aTime = new Date(a.createdAt).getTime();
-      const bTime = new Date(b.createdAt).getTime();
-      return ageSort === "desc" ? aTime - bTime : bTime - aTime;
-    });
-    return copy;
-  }, [leads, ageSort]);
-
   const allSelected =
-    sortedLeads.length > 0 &&
-    sortedLeads.every((lead) => selected.has(lead.id));
+    leads.length > 0 && leads.every((lead) => selected.has(lead.id));
 
   function toggleOne(id: string) {
     setSelected((prev) => {
@@ -156,7 +146,7 @@ export function LeadsTable({
   }
 
   function toggleAll() {
-    setSelected(allSelected ? new Set() : new Set(sortedLeads.map((l) => l.id)));
+    setSelected(allSelected ? new Set() : new Set(leads.map((l) => l.id)));
   }
 
   const showEmptyCard =
@@ -197,7 +187,7 @@ export function LeadsTable({
               <SortHeader
                 direction={ageSort}
                 onToggle={() =>
-                  setAgeSort((d) => (d === "asc" ? "desc" : "asc"))
+                  onAgeSortChange((d) => (d === "asc" ? "desc" : "asc"))
                 }
               >
                 Age
@@ -236,11 +226,11 @@ export function LeadsTable({
           )}
           {!loading &&
             !error &&
-            sortedLeads.map((lead, idx) => (
+            leads.map((lead, idx) => (
               <LeadRow
                 key={lead.id}
                 lead={lead}
-                isLast={idx === sortedLeads.length - 1}
+                isLast={idx === leads.length - 1}
                 checked={selected.has(lead.id)}
                 onCheckedChange={() => toggleOne(lead.id)}
                 onEdit={onEdit}

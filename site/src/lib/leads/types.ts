@@ -30,3 +30,5 @@ export type CreateLeadInput = {
 };
 
 export type LeadPatch = Partial<Pick<Lead, "name" | "status">>;
+
+export type SortDir = "asc" | "desc";

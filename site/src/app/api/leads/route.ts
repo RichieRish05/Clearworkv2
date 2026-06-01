@@ -4,17 +4,25 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
+const getQuerySchema = z.object({
+  sort: z.enum(["asc", "desc"]).catch("desc"),
+});
+
 // TO : DO Make this API paginated for large requests
-export async function GET() {
+export async function GET(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
+  const { sort } = getQuerySchema.parse(
+    Object.fromEntries(new URL(req.url).searchParams),
+  );
+
   try {
     const rows = await db.lead.findMany({
       where: { userId: user.id, archivedAt: null },
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: sort },
       select: {
         id: true,
         name: true,

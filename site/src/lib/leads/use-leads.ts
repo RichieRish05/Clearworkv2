@@ -3,7 +3,12 @@
 import axios from "axios";
 import useSWR from "swr";
 
-import { type Lead, type CreateLeadInput, type LeadPatch } from "./types";
+import {
+  type Lead,
+  type CreateLeadInput,
+  type LeadPatch,
+  type SortDir,
+} from "./types";
 
 const fetcher = async (url: string) => {
   const res = await axios.get<{ leads: Lead[] }>(url);
@@ -11,9 +16,9 @@ const fetcher = async (url: string) => {
 };
 
 
-function useLeads() {
+function useLeads(sort: SortDir = "desc") {
   const { data, error, isLoading, mutate } = useSWR<Lead[]>(
-    "/api/leads",
+    `/api/leads?sort=${sort}`,
     fetcher,
   );
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HelpCircle, Plus } from "lucide-react";
 
 import useLeads from "@/lib/leads/use-leads";
-import { type Lead } from "@/lib/leads/types";
+import { type Lead, type SortDir } from "@/lib/leads/types";
 
 import { AddLeadDialog, EditLeadDialog } from "./lead-dialogs";
 import { LeadsTable } from "./leads-table";
@@ -12,10 +12,11 @@ import { LeadsTable } from "./leads-table";
 export function LeadsView() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingLead, setEditingLead] = useState<Lead | null>(null);
-  const { leads, loading, error, updateLead, archiveLead } = useLeads();
+  const [ageSort, setAgeSort] = useState<SortDir>("desc");
+  const { leads, loading, error, updateLead, archiveLead } = useLeads(ageSort);
 
   return (
-    <div className="font-rounded bg-leads-surface flex min-h-full flex-col gap-8 p-6 lg:p-12">
+    <div className="font-rounded flex min-h-full flex-col gap-8 p-6 lg:p-12">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-5">
           <h1 className="text-leads-text-strong text-4xl font-extrabold tracking-tight lg:text-5xl">
@@ -45,6 +46,8 @@ export function LeadsView() {
         loading={loading}
         error={error}
         totalLeads={leads.length}
+        ageSort={ageSort}
+        onAgeSortChange={setAgeSort}
         onAddLead={() => setDialogOpen(true)}
         onEdit={(lead) => setEditingLead(lead)}
         onArchive={(id) => void archiveLead(id)}
