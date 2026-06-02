@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import {
   ChevronsUpDown,
   CreditCard,
@@ -64,7 +64,7 @@ export function AppSidebarClient({
 }: AppSidebarClientProps) {
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
-  const currentLeadId = pathname.match(/^\/dashboard\/leads\/([^/]+)/)?.[1];
+  const currentLeadId = useParams<{ id?: string }>().id;
 
   const displayName = fullName ?? email ?? "Account";
 
