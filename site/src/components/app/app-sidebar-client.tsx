@@ -8,8 +8,11 @@ import {
   CreditCard,
   FolderKanban,
   Home,
+  LayoutDashboard,
   LogOut,
+  MessagesSquare,
   PanelLeft,
+  Receipt,
   Settings,
   User2,
 } from "lucide-react";
@@ -46,9 +49,9 @@ const NAV_ITEMS = [
 ] as const;
 
 const LEAD_DETAIL_TABS = [
-  { label: "Overview", segment: "" },
-  { label: "Invoices", segment: "/invoices" },
-  { label: "Communication", segment: "/communication" },
+  { label: "Overview", segment: "", icon: LayoutDashboard },
+  { label: "Invoices", segment: "/invoices", icon: Receipt },
+  { label: "Communication", segment: "/communication", icon: MessagesSquare },
 ] as const;
 
 type AppSidebarClientProps = {
@@ -153,6 +156,7 @@ export function AppSidebarClient({
                     {showLeadTabs && (
                       <SidebarMenuSub className="gap-0.5">
                         {LEAD_DETAIL_TABS.map((tab) => {
+                          const TabIcon = tab.icon;
                           const href = `${leadBase}${tab.segment}`;
                           const tabActive =
                             tab.segment === ""
@@ -165,11 +169,13 @@ export function AppSidebarClient({
                                 asChild
                                 isActive={tabActive}
                                 className={cn(
-                                  "text-[13px] text-neutral-600",
+                                  "text-[13px] text-neutral-600 [&>svg]:size-3.5 [&>svg]:text-neutral-500",
                                   "data-[active=true]:bg-neutral-200/70 data-[active=true]:text-neutral-900",
+                                  "data-[active=true]:[&>svg]:text-neutral-800",
                                 )}
                               >
                                 <Link href={href}>
+                                  <TabIcon />
                                   <span>{tab.label}</span>
                                 </Link>
                               </SidebarMenuSubButton>
