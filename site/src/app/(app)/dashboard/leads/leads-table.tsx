@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Archive,
   Check,
@@ -20,61 +21,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { STATUS_META, STATUS_ORDER, type ChipMeta } from "@/lib/leads/status";
 import { type Lead, type LeadStatus, type SortDir } from "@/lib/leads/types";
-
-type ChipMeta = {
-  label: string;
-  bg: string;
-  fg: string;
-};
-
-const STATUS_META: Record<LeadStatus, ChipMeta> = {
-  new: {
-    label: "New",
-    bg: "#D6EEF2",
-    fg: "#2A7B8C",
-  },
-  in_communication: {
-    label: "In Communication",
-    bg: "#BFE6EE",
-    fg: "#1F6E81",
-  },
-  awaiting_reply: {
-    label: "Awaiting Reply",
-    bg: "#EFD3C9",
-    fg: "#FFFFFF",
-  },
-  pending_payment: {
-    label: "Pending Payment",
-    bg: "#F5DDB7",
-    fg: "#7A5418",
-  },
-  booking: {
-    label: "Booking",
-    bg: "#4FC4A1",
-    fg: "#FFFFFF",
-  },
-  on_hold: {
-    label: "On Hold",
-    bg: "#E6DED2",
-    fg: "#6B5B45",
-  },
-  closed: {
-    label: "Closed",
-    bg: "#E4E8EC",
-    fg: "#6B7785",
-  },
-};
-
-const STATUS_ORDER: readonly LeadStatus[] = [
-  "new",
-  "in_communication",
-  "awaiting_reply",
-  "pending_payment",
-  "booking",
-  "on_hold",
-  "closed",
-] as const;
 
 // Type is a visual-only column until the Lead schema gains a `type` field.
 // Every row renders the "Uncategorized" chip; expand TYPE_META and pass the
@@ -328,13 +276,12 @@ function LeadRow({
         />
       </td>
       <td className="py-7 align-middle">
-        <button
-          type="button"
-          onClick={() => onEdit(lead)}
+        <Link
+          href={`/dashboard/leads/${lead.id}`}
           className="text-leads-accent hover:text-leads-accent-hover text-[17px] font-medium tracking-tight transition-colors"
         >
           {lead.name}
-        </button>
+        </Link>
       </td>
       <td className="text-leads-text-body py-7 pr-2 text-right align-middle text-[15px] tabular-nums">
         {DATE_FORMATTER.format(new Date(lead.createdAt))}

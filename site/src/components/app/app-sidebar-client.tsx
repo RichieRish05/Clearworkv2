@@ -33,6 +33,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
@@ -40,6 +43,12 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { label: "Home", href: "/dashboard", icon: Home },
   { label: "Leads", href: "/dashboard/leads", icon: FolderKanban },
+] as const;
+
+const LEAD_DETAIL_TABS = [
+  { label: "Overview", segment: "" },
+  { label: "Invoices", segment: "/invoices" },
+  { label: "Communication", segment: "/communication" },
 ] as const;
 
 type AppSidebarClientProps = {
@@ -55,6 +64,7 @@ export function AppSidebarClient({
 }: AppSidebarClientProps) {
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
+  const currentLeadId = pathname.match(/^\/dashboard\/leads\/([^/]+)/)?.[1];
 
   const displayName = fullName ?? email ?? "Account";
 
@@ -120,6 +130,10 @@ export function AppSidebarClient({
                     : pathname === item.href ||
                       pathname.startsWith(`${item.href}/`);
 
+                const showLeadTabs =
+                  item.href === "/dashboard/leads" && currentLeadId;
+                const leadBase = `/dashboard/leads/${currentLeadId}`;
+
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
@@ -136,6 +150,34 @@ export function AppSidebarClient({
                         <span>{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
+                    {showLeadTabs && (
+                      <SidebarMenuSub className="gap-0.5">
+                        {LEAD_DETAIL_TABS.map((tab) => {
+                          const href = `${leadBase}${tab.segment}`;
+                          const tabActive =
+                            tab.segment === ""
+                              ? pathname === leadBase
+                              : pathname === href ||
+                                pathname.startsWith(`${href}/`);
+                          return (
+                            <SidebarMenuSubItem key={tab.segment}>
+                              <SidebarMenuSubButton
+                                asChild
+                                isActive={tabActive}
+                                className={cn(
+                                  "text-[13px] text-neutral-600",
+                                  "data-[active=true]:bg-neutral-200/70 data-[active=true]:text-neutral-900",
+                                )}
+                              >
+                                <Link href={href}>
+                                  <span>{tab.label}</span>
+                                </Link>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          );
+                        })}
+                      </SidebarMenuSub>
+                    )}
                   </SidebarMenuItem>
                 );
               })}
