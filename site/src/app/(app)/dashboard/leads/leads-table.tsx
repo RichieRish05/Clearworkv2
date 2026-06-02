@@ -21,7 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { STATUS_META, STATUS_ORDER, type ChipMeta } from "@/lib/leads/status";
+import { STATUS_META, STATUS_ORDER, type ChipMeta } from "./lead-status";
 import { type Lead, type LeadStatus, type SortDir } from "@/lib/leads/types";
 
 // Type is a visual-only column until the Lead schema gains a `type` field.

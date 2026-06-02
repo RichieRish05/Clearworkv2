@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
-import { STATUS_META } from "@/lib/leads/status";
+import { STATUS_META } from "../lead-status";
 import { type LeadDetail } from "@/lib/leads/get-lead";
 
 export function LeadHeader({ lead }: { lead: LeadDetail }) {

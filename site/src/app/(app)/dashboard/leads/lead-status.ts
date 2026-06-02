@@ -1,4 +1,4 @@
-import { type LeadStatus } from "./types";
+import { type LeadStatus } from "@/lib/leads/types";
 
 export type ChipMeta = {
   label: string;
