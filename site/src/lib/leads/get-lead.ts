@@ -3,9 +3,9 @@ import { cache } from "react";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
-
-
-// TO DO: MAKE THIS AN API CALL (MAYBE USE SWR HERE)
+// Fetches a lead by id, scoped to the current user. Wrapped in React.cache()
+// so the layout + sibling pages under /dashboard/leads/[id] share one DB call
+// per request. Returns null if unauthenticated or the lead isn't theirs.
 export const getLead = cache(async (id: string) => {
   const user = await getCurrentUser();
   if (!user) return null;
