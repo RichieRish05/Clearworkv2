@@ -1,32 +1,12 @@
 import { Mail } from "lucide-react";
 
+import {
+  DATE_FORMATTER,
+  ageInDays,
+  formatAge,
+  formatTotal,
+} from "@/lib/leads/format";
 import { type LeadDetail } from "@/lib/leads/get-lead";
-
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
-
-function formatTotal(cents: number | null, currency: string): string {
-  if (cents === null) return "Not set";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(cents / 100);
-}
-
-function ageInDays(createdAt: Date): number {
-  const diff = Date.now() - createdAt.getTime();
-  return Math.max(0, Math.floor(diff / 86_400_000));
-}
-
-function formatAge(days: number): string {
-  if (days === 0) return "Today";
-  if (days === 1) return "1 day";
-  return `${days} days`;
-}
 
 export function LeadOverview({ lead }: { lead: LeadDetail }) {
   const additionalClients = lead.clients

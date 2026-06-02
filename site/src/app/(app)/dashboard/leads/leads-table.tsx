@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { DATE_FORMATTER, ageInDays, formatAge } from "@/lib/leads/format";
 import { STATUS_META, STATUS_ORDER, type ChipMeta } from "./lead-status";
 import { type Lead, type LeadStatus, type SortDir } from "@/lib/leads/types";
 
@@ -34,23 +35,6 @@ const TYPE_PLACEHOLDER: ChipMeta = {
 };
 
 const STALE_DAYS = 30;
-
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
-
-function ageInDays(createdAt: string): number {
-  const diff = Date.now() - new Date(createdAt).getTime();
-  return Math.max(0, Math.floor(diff / 86_400_000));
-}
-
-function formatAge(days: number): string {
-  if (days === 0) return "Today";
-  if (days === 1) return "1 day old";
-  return `${days} days old`;
-}
 
 type Props = {
   leads: Lead[];
@@ -295,7 +279,7 @@ function LeadRow({
               strokeWidth={2.25}
             />
           )}
-          {formatAge(days)}
+          {formatAge(days, { suffix: "old" })}
         </span>
       </td>
       <ChipCell meta={TYPE_PLACEHOLDER} />
