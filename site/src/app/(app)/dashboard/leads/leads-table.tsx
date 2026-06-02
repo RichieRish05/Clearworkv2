@@ -86,14 +86,14 @@ export function LeadsTable({
 
   if (showEmptyCard) {
     return (
-      <div className="bg-leads-card rounded-2xl ring-1 ring-leads-divider shadow-[0_1px_0_rgba(20,40,60,0.02)]">
+      <div className="bg-leads-card ring-leads-divider rounded-2xl shadow-[0_1px_0_rgba(20,40,60,0.02)] ring-1">
         <EmptyState onAddLead={onAddLead} />
       </div>
     );
   }
 
   return (
-    <div className="bg-leads-card overflow-hidden rounded-2xl ring-1 ring-leads-divider shadow-[0_1px_0_rgba(20,40,60,0.02)]">
+    <div className="bg-leads-card ring-leads-divider overflow-hidden rounded-2xl shadow-[0_1px_0_rgba(20,40,60,0.02)] ring-1">
       <table className="w-full border-collapse text-left">
         <colgroup>
           <col className="w-16" />
@@ -105,7 +105,7 @@ export function LeadsTable({
           <col className="w-16" />
         </colgroup>
         <thead>
-          <tr className="border-b border-leads-divider">
+          <tr className="border-leads-divider border-b">
             <th scope="col" className="py-5 pl-6">
               <CircleCheckbox
                 checked={allSelected}
@@ -189,7 +189,7 @@ function ColumnHeader({
       className={cn(
         "text-leads-text-muted py-5 text-[11px] font-semibold tracking-[0.18em] uppercase",
         align === "center" && "text-center",
-        align === "right" && "text-right pr-6",
+        align === "right" && "pr-6 text-right",
       )}
     >
       {children}
@@ -210,12 +210,12 @@ function SortHeader({
     <button
       type="button"
       onClick={onToggle}
-      className="inline-flex items-center gap-1.5 transition-colors hover:text-leads-accent focus-visible:text-leads-accent focus:outline-none"
+      className="hover:text-leads-accent focus-visible:text-leads-accent inline-flex items-center gap-1.5 transition-colors focus:outline-none"
     >
       {children}
       <ChevronDown
         className={cn(
-          "size-3.5 text-leads-accent transition-transform",
+          "text-leads-accent size-3.5 transition-transform",
           direction === "asc" && "-rotate-180",
         )}
         strokeWidth={2.5}
@@ -249,7 +249,7 @@ function LeadRow({
     <tr
       className={cn(
         "group transition-colors",
-        !isLast && "border-b border-leads-divider",
+        !isLast && "border-leads-divider border-b",
       )}
     >
       <td className="py-7 pl-6 align-middle">
@@ -295,14 +295,11 @@ function LeadRow({
               <span className="text-[15px] font-medium tracking-tight">
                 {status.label}
               </span>
-              <ChevronDown
-                className="size-3.5 opacity-70"
-                strokeWidth={2.5}
-              />
+              <ChevronDown className="size-3.5 opacity-70" strokeWidth={2.5} />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="center"
-              className="min-w-56 rounded-xl border-leads-divider p-1.5 shadow-lg"
+              className="border-leads-divider min-w-56 rounded-xl p-1.5 shadow-lg"
             >
               {STATUS_ORDER.map((value) => {
                 const meta = STATUS_META[value];
@@ -336,7 +333,7 @@ function LeadRow({
           </DropdownMenu>
         }
       />
-      <td className="py-7 pr-3 align-middle text-right">
+      <td className="py-7 pr-3 text-right align-middle">
         <LeadRowActions
           lead={lead}
           onEdit={() => onEdit(lead)}
@@ -358,10 +355,7 @@ function ChipCell({
 }) {
   if (interactive && trigger) {
     return (
-      <td
-        className="p-0 align-middle"
-        style={{ backgroundColor: meta.bg }}
-      >
+      <td className="p-0 align-middle" style={{ backgroundColor: meta.bg }}>
         {trigger}
       </td>
     );
@@ -396,18 +390,13 @@ function CircleCheckbox({
       onClick={onChange}
       className={cn(
         "relative inline-flex size-5 items-center justify-center rounded-full border-2 transition-all",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leads-accent/40 focus-visible:ring-offset-2",
+        "focus-visible:ring-leads-accent/40 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
         checked
           ? "border-leads-accent bg-leads-accent"
-          : "border-[#CBD5DC] hover:border-leads-accent",
+          : "hover:border-leads-accent border-[#CBD5DC]",
       )}
     >
-      {checked && (
-        <Check
-          className="size-3 text-white"
-          strokeWidth={3}
-        />
-      )}
+      {checked && <Check className="size-3 text-white" strokeWidth={3} />}
     </button>
   );
 }
@@ -419,27 +408,26 @@ function SkeletonRows() {
         <tr
           key={i}
           className={cn(
-            i !== arr.length - 1 &&
-              "border-b border-leads-divider",
+            i !== arr.length - 1 && "border-leads-divider border-b",
           )}
         >
           <td className="py-7 pl-6">
-            <div className="size-5 rounded-full bg-leads-divider" />
+            <div className="bg-leads-divider size-5 rounded-full" />
           </td>
           <td className="py-7">
-            <div className="h-4 w-44 rounded-md bg-leads-divider" />
+            <div className="bg-leads-divider h-4 w-44 rounded-md" />
           </td>
           <td className="py-7 pr-2 text-right">
-            <div className="ml-auto h-4 w-28 rounded-md bg-leads-divider" />
+            <div className="bg-leads-divider ml-auto h-4 w-28 rounded-md" />
           </td>
           <td className="py-7 text-center">
-            <div className="mx-auto h-4 w-20 rounded-md bg-leads-divider" />
+            <div className="bg-leads-divider mx-auto h-4 w-20 rounded-md" />
           </td>
           <td className="bg-leads-divider/40 py-7">
-            <div className="mx-auto h-4 w-28 rounded-md bg-leads-divider" />
+            <div className="bg-leads-divider mx-auto h-4 w-28 rounded-md" />
           </td>
           <td className="bg-leads-divider/40 py-7">
-            <div className="mx-auto h-4 w-32 rounded-md bg-leads-divider" />
+            <div className="bg-leads-divider mx-auto h-4 w-32 rounded-md" />
           </td>
           <td className="py-7 pr-3" />
         </tr>
@@ -483,13 +471,13 @@ function LeadRowActions({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Actions for ${lead.name}`}
-        className="text-leads-text-muted hover:text-leads-text-body inline-flex size-8 items-center justify-center rounded-full transition-colors hover:bg-leads-divider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leads-accent/40 data-[state=open]:bg-leads-divider"
+        className="text-leads-text-muted hover:text-leads-text-body hover:bg-leads-divider focus-visible:ring-leads-accent/40 data-[state=open]:bg-leads-divider inline-flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
       >
         <MoreVertical className="size-4" strokeWidth={2.25} />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="min-w-48 rounded-xl border-leads-divider p-1.5 shadow-lg"
+        className="border-leads-divider min-w-48 rounded-xl p-1.5 shadow-lg"
       >
         <DropdownMenuItem
           onSelect={onEdit}
@@ -510,7 +498,7 @@ function LeadRowActions({
         <DropdownMenuSeparator className="bg-leads-divider" />
         <DropdownMenuItem
           onSelect={onArchive}
-          className="text-destructive focus:text-destructive rounded-lg px-2.5 py-2 text-[14px] [&_svg]:text-destructive!"
+          className="text-destructive focus:text-destructive [&_svg]:text-destructive! rounded-lg px-2.5 py-2 text-[14px]"
         >
           <Archive className="size-4" />
           Archive lead
