@@ -26,13 +26,8 @@ export async function GET(
   const { id } = await params;
 
   try {
-    const owned = await db.lead.count({ where: { id, userId: user.id } });
-    if (owned === 0) {
-      return NextResponse.json({ error: "not_found" }, { status: 404 });
-    }
-
     const rows = await db.notes.findMany({
-      where: { lead_id: id },
+      where: { lead_id: id, leads: { userId: user.id } },
       orderBy: { created_at: "desc" },
       select: { id: true, body: true, created_at: true },
     });
