@@ -15,13 +15,8 @@ export async function DELETE(
   const { id, noteId } = await params;
 
   try {
-    const owned = await db.lead.count({ where: { id, userId: user.id } });
-    if (owned === 0) {
-      return NextResponse.json({ error: "not_found" }, { status: 404 });
-    }
-
     const result = await db.notes.deleteMany({
-      where: { id: noteId, lead_id: id },
+      where: { id: noteId, lead_id: id, leads: { userId: user.id } },
     });
 
     if (result.count === 0) {
