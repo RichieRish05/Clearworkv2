@@ -74,6 +74,13 @@ export async function POST(
     if (owned === 0) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
+    const noteCount = await db.notes.count({ where: { lead_id: id } });
+    if (noteCount >= 20) {
+      return NextResponse.json(
+        { error: "note_limit_reached" },
+        { status: 409 },
+      );
+    }
 
     const created = await db.notes.create({
       data: {
