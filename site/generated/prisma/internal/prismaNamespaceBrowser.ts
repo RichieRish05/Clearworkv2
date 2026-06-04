@@ -53,6 +53,7 @@ export const ModelName = {
   Lead: 'Lead',
   LeadClient: 'LeadClient',
   Profile: 'Profile',
+  notes: 'notes',
   audit_log_entries: 'audit_log_entries',
   custom_oauth_providers: 'custom_oauth_providers',
   flow_state: 'flow_state',
@@ -141,6 +142,18 @@ export const ProfileScalarFieldEnum = {
 } as const
 
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
+export const NotesScalarFieldEnum = {
+  id: 'id',
+  lead_id: 'lead_id',
+  user_id: 'user_id',
+  body: 'body',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type NotesScalarFieldEnum = (typeof NotesScalarFieldEnum)[keyof typeof NotesScalarFieldEnum]
 
 
 export const Audit_log_entriesScalarFieldEnum = {

@@ -461,6 +461,7 @@ export type usersWhereInput = {
   webauthn_credentials?: Prisma.Webauthn_credentialsListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   leads?: Prisma.LeadListRelationFilter
+  notes?: Prisma.NotesListRelationFilter
   profiles?: Prisma.XOR<Prisma.ProfileNullableScalarRelationFilter, Prisma.ProfileWhereInput> | null
 }
 
@@ -510,6 +511,7 @@ export type usersOrderByWithRelationInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsOrderByRelationAggregateInput
   clients?: Prisma.ClientOrderByRelationAggregateInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
+  notes?: Prisma.notesOrderByRelationAggregateInput
   profiles?: Prisma.ProfileOrderByWithRelationInput
 }
 
@@ -562,6 +564,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   webauthn_credentials?: Prisma.Webauthn_credentialsListRelationFilter
   clients?: Prisma.ClientListRelationFilter
   leads?: Prisma.LeadListRelationFilter
+  notes?: Prisma.NotesListRelationFilter
   profiles?: Prisma.XOR<Prisma.ProfileNullableScalarRelationFilter, Prisma.ProfileWhereInput> | null
 }, "id" | "phone">
 
@@ -695,6 +698,7 @@ export type usersCreateInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -744,6 +748,7 @@ export type usersUncheckedCreateInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -793,6 +798,7 @@ export type usersUpdateInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -842,6 +848,7 @@ export type usersUncheckedUpdateInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1129,6 +1136,20 @@ export type usersUpdateOneRequiredWithoutProfilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutProfilesInput, Prisma.usersUpdateWithoutProfilesInput>, Prisma.usersUncheckedUpdateWithoutProfilesInput>
 }
 
+export type usersCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotesInput, Prisma.usersUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotesInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotesInput, Prisma.usersUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.usersUpsertWithoutNotesInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutNotesInput, Prisma.usersUpdateWithoutNotesInput>, Prisma.usersUncheckedUpdateWithoutNotesInput>
+}
+
 export type usersCreateNestedOneWithoutIdentitiesInput = {
   create?: Prisma.XOR<Prisma.usersCreateWithoutIdentitiesInput, Prisma.usersUncheckedCreateWithoutIdentitiesInput>
   connectOrCreate?: Prisma.usersCreateOrConnectWithoutIdentitiesInput
@@ -1290,6 +1311,7 @@ export type usersCreateWithoutClientsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesCreateNestedManyWithoutUsersInput
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1338,6 +1360,7 @@ export type usersUncheckedCreateWithoutClientsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedCreateNestedManyWithoutUsersInput
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1402,6 +1425,7 @@ export type usersUpdateWithoutClientsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUpdateManyWithoutUsersNestedInput
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -1450,6 +1474,7 @@ export type usersUncheckedUpdateWithoutClientsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedUpdateManyWithoutUsersNestedInput
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1498,6 +1523,7 @@ export type usersCreateWithoutLeadsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesCreateNestedManyWithoutUsersInput
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1546,6 +1572,7 @@ export type usersUncheckedCreateWithoutLeadsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedCreateNestedManyWithoutUsersInput
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -1610,6 +1637,7 @@ export type usersUpdateWithoutLeadsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUpdateManyWithoutUsersNestedInput
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -1658,6 +1686,7 @@ export type usersUncheckedUpdateWithoutLeadsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedUpdateManyWithoutUsersNestedInput
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -1707,6 +1736,7 @@ export type usersCreateWithoutProfilesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutProfilesInput = {
@@ -1755,6 +1785,7 @@ export type usersUncheckedCreateWithoutProfilesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutProfilesInput = {
@@ -1819,6 +1850,7 @@ export type usersUpdateWithoutProfilesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutProfilesInput = {
@@ -1867,6 +1899,219 @@ export type usersUncheckedUpdateWithoutProfilesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutNotesInput = {
+  instance_id?: string | null
+  id: string
+  aud?: string | null
+  role?: string | null
+  email?: string | null
+  encrypted_password?: string | null
+  email_confirmed_at?: Date | string | null
+  invited_at?: Date | string | null
+  confirmation_token?: string | null
+  confirmation_sent_at?: Date | string | null
+  recovery_token?: string | null
+  recovery_sent_at?: Date | string | null
+  email_change_token_new?: string | null
+  email_change?: string | null
+  email_change_sent_at?: Date | string | null
+  last_sign_in_at?: Date | string | null
+  raw_app_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  raw_user_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  is_super_admin?: boolean | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  phone?: string | null
+  phone_confirmed_at?: Date | string | null
+  phone_change?: string | null
+  phone_change_token?: string | null
+  phone_change_sent_at?: Date | string | null
+  confirmed_at?: Date | string | null
+  email_change_token_current?: string | null
+  email_change_confirm_status?: number | null
+  banned_until?: Date | string | null
+  reauthentication_token?: string | null
+  reauthentication_sent_at?: Date | string | null
+  is_sso_user?: boolean
+  deleted_at?: Date | string | null
+  is_anonymous?: boolean
+  identities?: Prisma.identitiesCreateNestedManyWithoutUsersInput
+  mfa_factors?: Prisma.mfa_factorsCreateNestedManyWithoutUsersInput
+  oauth_authorizations?: Prisma.oauth_authorizationsCreateNestedManyWithoutUsersInput
+  oauth_consents?: Prisma.oauth_consentsCreateNestedManyWithoutUsersInput
+  one_time_tokens?: Prisma.one_time_tokensCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsCreateNestedManyWithoutUsersInput
+  webauthn_challenges?: Prisma.webauthn_challengesCreateNestedManyWithoutUsersInput
+  webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
+  clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
+  leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutNotesInput = {
+  instance_id?: string | null
+  id: string
+  aud?: string | null
+  role?: string | null
+  email?: string | null
+  encrypted_password?: string | null
+  email_confirmed_at?: Date | string | null
+  invited_at?: Date | string | null
+  confirmation_token?: string | null
+  confirmation_sent_at?: Date | string | null
+  recovery_token?: string | null
+  recovery_sent_at?: Date | string | null
+  email_change_token_new?: string | null
+  email_change?: string | null
+  email_change_sent_at?: Date | string | null
+  last_sign_in_at?: Date | string | null
+  raw_app_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  raw_user_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  is_super_admin?: boolean | null
+  created_at?: Date | string | null
+  updated_at?: Date | string | null
+  phone?: string | null
+  phone_confirmed_at?: Date | string | null
+  phone_change?: string | null
+  phone_change_token?: string | null
+  phone_change_sent_at?: Date | string | null
+  confirmed_at?: Date | string | null
+  email_change_token_current?: string | null
+  email_change_confirm_status?: number | null
+  banned_until?: Date | string | null
+  reauthentication_token?: string | null
+  reauthentication_sent_at?: Date | string | null
+  is_sso_user?: boolean
+  deleted_at?: Date | string | null
+  is_anonymous?: boolean
+  identities?: Prisma.identitiesUncheckedCreateNestedManyWithoutUsersInput
+  mfa_factors?: Prisma.mfa_factorsUncheckedCreateNestedManyWithoutUsersInput
+  oauth_authorizations?: Prisma.oauth_authorizationsUncheckedCreateNestedManyWithoutUsersInput
+  oauth_consents?: Prisma.oauth_consentsUncheckedCreateNestedManyWithoutUsersInput
+  one_time_tokens?: Prisma.one_time_tokensUncheckedCreateNestedManyWithoutUsersInput
+  sessions?: Prisma.sessionsUncheckedCreateNestedManyWithoutUsersInput
+  webauthn_challenges?: Prisma.webauthn_challengesUncheckedCreateNestedManyWithoutUsersInput
+  webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutNotesInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotesInput, Prisma.usersUncheckedCreateWithoutNotesInput>
+}
+
+export type usersUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutNotesInput, Prisma.usersUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotesInput, Prisma.usersUncheckedCreateWithoutNotesInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutNotesInput, Prisma.usersUncheckedUpdateWithoutNotesInput>
+}
+
+export type usersUpdateWithoutNotesInput = {
+  instance_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  aud?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encrypted_password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmation_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmation_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recovery_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recovery_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_change_token_new?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  last_sign_in_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  raw_app_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  raw_user_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  is_super_admin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone_change?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_change_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_change_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_change_token_current?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change_confirm_status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  banned_until?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reauthentication_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reauthentication_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_sso_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_anonymous?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  identities?: Prisma.identitiesUpdateManyWithoutUsersNestedInput
+  mfa_factors?: Prisma.mfa_factorsUpdateManyWithoutUsersNestedInput
+  oauth_authorizations?: Prisma.oauth_authorizationsUpdateManyWithoutUsersNestedInput
+  oauth_consents?: Prisma.oauth_consentsUpdateManyWithoutUsersNestedInput
+  one_time_tokens?: Prisma.one_time_tokensUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUpdateManyWithoutUsersNestedInput
+  webauthn_challenges?: Prisma.webauthn_challengesUpdateManyWithoutUsersNestedInput
+  webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutNotesInput = {
+  instance_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  aud?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  encrypted_password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  invited_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmation_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confirmation_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  recovery_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recovery_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_change_token_new?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  last_sign_in_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  raw_app_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  raw_user_meta_data?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  is_super_admin?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  phone_change?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_change_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone_change_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  confirmed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  email_change_token_current?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email_change_confirm_status?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  banned_until?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reauthentication_token?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reauthentication_sent_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_sso_user?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_anonymous?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  identities?: Prisma.identitiesUncheckedUpdateManyWithoutUsersNestedInput
+  mfa_factors?: Prisma.mfa_factorsUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_authorizations?: Prisma.oauth_authorizationsUncheckedUpdateManyWithoutUsersNestedInput
+  oauth_consents?: Prisma.oauth_consentsUncheckedUpdateManyWithoutUsersNestedInput
+  one_time_tokens?: Prisma.one_time_tokensUncheckedUpdateManyWithoutUsersNestedInput
+  sessions?: Prisma.sessionsUncheckedUpdateManyWithoutUsersNestedInput
+  webauthn_challenges?: Prisma.webauthn_challengesUncheckedUpdateManyWithoutUsersNestedInput
+  webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutIdentitiesInput = {
@@ -1914,6 +2159,7 @@ export type usersCreateWithoutIdentitiesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -1962,6 +2208,7 @@ export type usersUncheckedCreateWithoutIdentitiesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2026,6 +2273,7 @@ export type usersUpdateWithoutIdentitiesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -2074,6 +2322,7 @@ export type usersUncheckedUpdateWithoutIdentitiesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2122,6 +2371,7 @@ export type usersCreateWithoutMfa_factorsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2170,6 +2420,7 @@ export type usersUncheckedCreateWithoutMfa_factorsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2234,6 +2485,7 @@ export type usersUpdateWithoutMfa_factorsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -2282,6 +2534,7 @@ export type usersUncheckedUpdateWithoutMfa_factorsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2330,6 +2583,7 @@ export type usersCreateWithoutOauth_authorizationsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2378,6 +2632,7 @@ export type usersUncheckedCreateWithoutOauth_authorizationsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2442,6 +2697,7 @@ export type usersUpdateWithoutOauth_authorizationsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -2490,6 +2746,7 @@ export type usersUncheckedUpdateWithoutOauth_authorizationsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2538,6 +2795,7 @@ export type usersCreateWithoutOauth_consentsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2586,6 +2844,7 @@ export type usersUncheckedCreateWithoutOauth_consentsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2650,6 +2909,7 @@ export type usersUpdateWithoutOauth_consentsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -2698,6 +2958,7 @@ export type usersUncheckedUpdateWithoutOauth_consentsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2746,6 +3007,7 @@ export type usersCreateWithoutOne_time_tokensInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -2794,6 +3056,7 @@ export type usersUncheckedCreateWithoutOne_time_tokensInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -2858,6 +3121,7 @@ export type usersUpdateWithoutOne_time_tokensInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -2906,6 +3170,7 @@ export type usersUncheckedUpdateWithoutOne_time_tokensInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -2954,6 +3219,7 @@ export type usersCreateWithoutSessionsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -3002,6 +3268,7 @@ export type usersUncheckedCreateWithoutSessionsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -3066,6 +3333,7 @@ export type usersUpdateWithoutSessionsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -3114,6 +3382,7 @@ export type usersUncheckedUpdateWithoutSessionsInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -3162,6 +3431,7 @@ export type usersCreateWithoutWebauthn_challengesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -3210,6 +3480,7 @@ export type usersUncheckedCreateWithoutWebauthn_challengesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -3274,6 +3545,7 @@ export type usersUpdateWithoutWebauthn_challengesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -3322,6 +3594,7 @@ export type usersUncheckedUpdateWithoutWebauthn_challengesInput = {
   webauthn_credentials?: Prisma.webauthn_credentialsUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -3370,6 +3643,7 @@ export type usersCreateWithoutWebauthn_credentialsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileCreateNestedOneWithoutUsersInput
 }
 
@@ -3418,6 +3692,7 @@ export type usersUncheckedCreateWithoutWebauthn_credentialsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedCreateNestedManyWithoutUsersInput
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutUsersInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutUsersInput
+  notes?: Prisma.notesUncheckedCreateNestedManyWithoutUsersInput
   profiles?: Prisma.ProfileUncheckedCreateNestedOneWithoutUsersInput
 }
 
@@ -3482,6 +3757,7 @@ export type usersUpdateWithoutWebauthn_credentialsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUpdateOneWithoutUsersNestedInput
 }
 
@@ -3530,6 +3806,7 @@ export type usersUncheckedUpdateWithoutWebauthn_credentialsInput = {
   webauthn_challenges?: Prisma.webauthn_challengesUncheckedUpdateManyWithoutUsersNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutUsersNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutUsersNestedInput
+  notes?: Prisma.notesUncheckedUpdateManyWithoutUsersNestedInput
   profiles?: Prisma.ProfileUncheckedUpdateOneWithoutUsersNestedInput
 }
 
@@ -3549,6 +3826,7 @@ export type UsersCountOutputType = {
   webauthn_credentials: number
   clients: number
   leads: number
+  notes: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3562,6 +3840,7 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   webauthn_credentials?: boolean | UsersCountOutputTypeCountWebauthn_credentialsArgs
   clients?: boolean | UsersCountOutputTypeCountClientsArgs
   leads?: boolean | UsersCountOutputTypeCountLeadsArgs
+  notes?: boolean | UsersCountOutputTypeCountNotesArgs
 }
 
 /**
@@ -3644,6 +3923,13 @@ export type UsersCountOutputTypeCountLeadsArgs<ExtArgs extends runtime.Types.Ext
   where?: Prisma.LeadWhereInput
 }
 
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.notesWhereInput
+}
+
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   instance_id?: boolean
@@ -3691,6 +3977,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   webauthn_credentials?: boolean | Prisma.users$webauthn_credentialsArgs<ExtArgs>
   clients?: boolean | Prisma.users$clientsArgs<ExtArgs>
   leads?: boolean | Prisma.users$leadsArgs<ExtArgs>
+  notes?: boolean | Prisma.users$notesArgs<ExtArgs>
   profiles?: boolean | Prisma.users$profilesArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
@@ -3821,6 +4108,7 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   webauthn_credentials?: boolean | Prisma.users$webauthn_credentialsArgs<ExtArgs>
   clients?: boolean | Prisma.users$clientsArgs<ExtArgs>
   leads?: boolean | Prisma.users$leadsArgs<ExtArgs>
+  notes?: boolean | Prisma.users$notesArgs<ExtArgs>
   profiles?: boolean | Prisma.users$profilesArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -3840,6 +4128,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     webauthn_credentials: Prisma.$webauthn_credentialsPayload<ExtArgs>[]
     clients: Prisma.$ClientPayload<ExtArgs>[]
     leads: Prisma.$LeadPayload<ExtArgs>[]
+    notes: Prisma.$notesPayload<ExtArgs>[]
     profiles: Prisma.$ProfilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -4282,6 +4571,7 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   webauthn_credentials<T extends Prisma.users$webauthn_credentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$webauthn_credentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$webauthn_credentialsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clients<T extends Prisma.users$clientsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$clientsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leads<T extends Prisma.users$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notes<T extends Prisma.users$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$notesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profiles<T extends Prisma.users$profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$profilesArgs<ExtArgs>>): Prisma.Prisma__ProfileClient<runtime.Types.Result.GetResult<Prisma.$ProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -4972,6 +5262,30 @@ export type users$leadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   distinct?: Prisma.LeadScalarFieldEnum | Prisma.LeadScalarFieldEnum[]
+}
+
+/**
+ * users.notes
+ */
+export type users$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the notes
+   */
+  select?: Prisma.notesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the notes
+   */
+  omit?: Prisma.notesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.notesInclude<ExtArgs> | null
+  where?: Prisma.notesWhereInput
+  orderBy?: Prisma.notesOrderByWithRelationInput | Prisma.notesOrderByWithRelationInput[]
+  cursor?: Prisma.notesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotesScalarFieldEnum | Prisma.NotesScalarFieldEnum[]
 }
 
 /**

@@ -127,11 +127,7 @@ export function AppSidebarClient({
             <SidebarMenu className="gap-0.5">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
-                const isActive =
-                  item.href === "/dashboard"
-                    ? pathname === item.href
-                    : pathname === item.href ||
-                      pathname.startsWith(`${item.href}/`);
+                const isActive = pathname === item.href;
 
                 const showLeadTabs =
                   item.href === "/dashboard/leads" && currentLeadId;
