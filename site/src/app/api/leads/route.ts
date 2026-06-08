@@ -70,14 +70,18 @@ export async function POST(req: NextRequest) {
   const input = parsed.data;
 
   try {
-    // Upsert the primary client and create the lead in one transaction so a
-    // failed lead create can't leave a half-touched client behind. The primary
-    // is also added to lead_clients so a future "manage clients" view sees a
-    // uniform set across primary + additional.
+
+    // Run a transaction to upsert the primary client and create the lead
     const created = await db.$transaction(async (tx) => {
       const client = await tx.client.upsert({
-        where: { userId_name: { userId: user.id, name: input.clientName } },
-        update: { email: input.clientEmail },
+
+        // Search by the index
+        where: { userId_email: { userId: user.id, email: input.clientEmail } },
+
+        // Update row if it exists
+        update: { name: input.clientName },
+
+        // Create row if it exists
         create: {
           userId: user.id,
           name: input.clientName,
