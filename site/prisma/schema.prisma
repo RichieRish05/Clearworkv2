@@ -22,7 +22,7 @@ model Client {
   leads      LeadClient[]
   primaryFor Lead[]       @relation("PrimaryClient")
 
-  @@unique([userId, name])
+  @@unique([userId, email], map: "clients_userId_email_idx")
   @@index([userId])
   @@map("clients")
   @@schema("public")
@@ -77,7 +77,6 @@ model Profile {
   @@schema("public")
 }
 
-
 model notes {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   lead_id    String   @db.Uuid
@@ -92,22 +91,6 @@ model notes {
   @@index([user_id])
   @@schema("public")
 }
-
-
-enum LeadStatus {
-  new
-  pending_payment
-  awaiting_reply
-  in_communication
-  booking
-  on_hold
-  closed
-
-  @@schema("public")
-}
-
-// DO NOT TOUCH ANYTHING BELOW
-
 
 /// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -596,6 +579,17 @@ model webauthn_credentials {
   @@schema("auth")
 }
 
+enum LeadStatus {
+  new
+  pending_payment
+  awaiting_reply
+  in_communication
+  booking
+  on_hold
+  closed
+
+  @@schema("public")
+}
 
 enum aal_level {
   aal1

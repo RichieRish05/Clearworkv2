@@ -209,7 +209,7 @@ export type ClientOrderByWithRelationInput = {
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  userId_name?: Prisma.ClientUserIdNameCompoundUniqueInput
+  userId_email?: Prisma.ClientUserIdEmailCompoundUniqueInput
   AND?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
@@ -221,7 +221,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   users?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.usersWhereInput>
   leads?: Prisma.LeadClientListRelationFilter
   primaryFor?: Prisma.LeadListRelationFilter
-}, "id" | "userId_name">
+}, "id" | "userId_email">
 
 export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -317,9 +317,9 @@ export type ClientUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type ClientUserIdNameCompoundUniqueInput = {
+export type ClientUserIdEmailCompoundUniqueInput = {
   userId: string
-  name: string
+  email: string
 }
 
 export type ClientCountOrderByAggregateInput = {
