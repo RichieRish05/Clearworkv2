@@ -1,0 +1,263 @@
+/* Project-detail design primitives, ported from the handoff `crm.css`.
+   Scoped to this page via CSS Modules. Palette + fonts live on `.root` and
+   inherit (CSS custom properties cascade through the hashed class names). */
+
+.root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --ink-2: #5f6672;
+  --ink-3: #9aa1ab;
+  --line: #ecedf0;
+  --line-2: #f4f5f7;
+  --coral: #0e7e9b; /* ocean teal — primary accent */
+  --coral-700: #0a6175; /* deep ocean */
+  --coral-soft: #daedf3; /* pale aqua */
+  --active: #f1f2f4;
+  --blue: #5b9bf5;
+  --blue-soft: #e7f0fd;
+  --green: #34b27b;
+  --green-soft: #e3f5ec;
+  --amber: #e0962f;
+  --amber-soft: #fbeed6;
+  --violet: #8b7cf0;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow-sm: 0 1px 2px rgba(16, 18, 23, 0.05);
+  --shadow: 0 1px 2px rgba(16, 18, 23, 0.04), 0 10px 26px rgba(16, 18, 23, 0.05);
+  --font: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --mono: var(--font-roboto-mono), "Roboto Mono", monospace;
+
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--canvas);
+  min-height: 100%;
+  padding: 28px 34px 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+/* ---------- primitives ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.mono {
+  font-family: var(--mono);
+}
+
+.btn {
+  font-family: var(--font);
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 11px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn.primary {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(14, 126, 155, 0.3);
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 30px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 8px;
+}
+
+/* timeline */
+.tl {
+  position: relative;
+  padding-left: 6px;
+}
+.tlItem {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  padding-bottom: 22px;
+}
+.tlItem:last-child {
+  padding-bottom: 0;
+}
+.tlRail {
+  position: absolute;
+  left: 13px;
+  top: 6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--line);
+}
+.tlItem:last-child .tlRail {
+  display: none;
+}
+.tlIc {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tlBody {
+  flex: 1;
+  padding-top: 2px;
+}
+.tlBody .t {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.tlBody .d {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.tlTime {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.icEmail {
+  background: var(--blue-soft);
+  color: #2f6cc4;
+}
+.icMoney {
+  background: var(--green-soft);
+  color: #1d8a5c;
+}
+.icSys {
+  background: var(--active);
+  color: var(--ink-2);
+}
+
+/* date row */
+.daterow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.daterow:last-child {
+  border-bottom: none;
+}
+.datechip {
+  width: 46px;
+  height: 48px;
+  flex: 0 0 46px;
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.datechip .m {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.datechip .dnum {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 12px 16px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+.tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--coral);
+}
+
+/* progress bar */
+.progbar {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--active);
+  overflow: hidden;
+}
+.progbar > i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--coral);
+}
+
+/* breadcrumb */
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.crumbLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+.crumbLink:hover {
+  color: var(--ink-2);
+}
+.crumbCurrent {
+  color: var(--ink-2);
+}
