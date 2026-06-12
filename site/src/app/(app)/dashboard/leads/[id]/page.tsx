@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import { Plus_Jakarta_Sans, Roboto_Mono } from "next/font/google";
 
-import { getCurrentUser } from "@/lib/supabase/server";
-import { db } from "@/server/db";
+import { getLead } from "@/lib/leads/get-lead";
 
 import { LeadDetail } from "./components/lead-detail";
 
@@ -26,23 +25,8 @@ type LeadPageProps = {
 
 export default async function LeadPage({ params }: LeadPageProps) {
   const { id } = await params;
-  const user = await getCurrentUser();
-  if (!user) notFound();
-
-  const lead = await db.lead.findFirst({
-    where: { id, userId: user.id, archivedAt: null },
-    select: {
-      id: true,
-      name: true,
-      status: true,
-      totalCents: true,
-      currency: true,
-      createdAt: true,
-      primaryClient: { select: { id: true, name: true, email: true } },
-    },
-  });
-
-  if (!lead) notFound();
+  const lead = await getLead(id);
+  if (!lead || lead.archivedAt) notFound();
 
   return (
     <div className={`${jakarta.variable} ${robotoMono.variable} min-h-full`}>

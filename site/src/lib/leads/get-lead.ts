@@ -23,21 +23,9 @@ export const getLead = cache(async (id: string) => {
           client: { select: { id: true, name: true, email: true } },
         },
       },
-      notes: {
-        select: { id: true, body: true, created_at: true },
-        orderBy: { created_at: "desc" },
-      },
     },
   });
-  if (!lead) return null;
-  return {
-    ...lead,
-    notes: lead.notes.map((note) => ({
-      id: note.id,
-      body: note.body,
-      createdAt: note.created_at.toISOString(),
-    })),
-  };
+  return lead;
 });
 
 export type LeadDetail = NonNullable<Awaited<ReturnType<typeof getLead>>>;
