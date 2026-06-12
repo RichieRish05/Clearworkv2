@@ -5,10 +5,8 @@ import {
   ChevronRight,
   DollarSign,
   ExternalLink,
-  FileText,
   Flag,
   Mail,
-  MessageSquare,
   Phone,
   Target,
   type LucideIcon,
@@ -17,6 +15,8 @@ import {
 import { DATE_FORMATTER, formatTotal } from "@/lib/leads/format";
 import { type Lead } from "@/lib/leads/types";
 import { STATUS_META } from "../../components/lead-status";
+import { LeadActions } from "./lead-actions";
+import { LeadDetailTabs } from "./lead-detail-tabs";
 
 import styles from "./lead-detail.module.css";
 
@@ -56,7 +56,12 @@ const TIMELINE: ReadonlyArray<[TimelineKind, string, string, string]> = [
     "“Brand Identity System — scope, timeline & pricing.”",
     "May 30",
   ],
-  ["sys", "Project created from lead", "Converted from inbound enquiry.", "May 28"],
+  [
+    "sys",
+    "Project created from lead",
+    "Converted from inbound enquiry.",
+    "May 28",
+  ],
 ];
 
 const TL_ICON: Record<TimelineKind, LucideIcon> = {
@@ -78,9 +83,27 @@ const DATES: ReadonlyArray<{
   when: string;
   tone: DateTone;
 }> = [
-  { kind: "mile", title: "Brand guidelines draft", sub: "Milestone", when: "Jun 12", tone: "amber" },
-  { kind: "pay", title: "Invoice #1043 due", sub: "$1,800 · balance", when: "Jun 18", tone: "blue" },
-  { kind: "mile", title: "Final delivery", sub: "Milestone", when: "Jun 24", tone: "green" },
+  {
+    kind: "mile",
+    title: "Brand guidelines draft",
+    sub: "Milestone",
+    when: "Jun 12",
+    tone: "amber",
+  },
+  {
+    kind: "pay",
+    title: "Invoice #1043 due",
+    sub: "$1,800 · balance",
+    when: "Jun 18",
+    tone: "blue",
+  },
+  {
+    kind: "mile",
+    title: "Final delivery",
+    sub: "Milestone",
+    when: "Jun 24",
+    tone: "green",
+  },
 ];
 const DATE_TONE: Record<DateTone, { bg: string; fg: string }> = {
   amber: { bg: "var(--amber-soft)", fg: "var(--amber)" },
@@ -123,7 +146,9 @@ export function LeadDetail({ lead }: { lead: Lead }) {
           <div className="mt-[7px] flex flex-wrap items-center gap-2.5 text-[13.5px] font-medium text-[var(--ink-2)]">
             <span>{client.name}</span>
             <span className="text-[var(--line)]">•</span>
-            <span>Started {DATE_FORMATTER.format(new Date(lead.createdAt))}</span>
+            <span>
+              Started {DATE_FORMATTER.format(new Date(lead.createdAt))}
+            </span>
             <span className="text-[var(--line)]">•</span>
             <span className={`${styles.mono} text-xs`}>{ref}</span>
           </div>
@@ -138,54 +163,57 @@ export function LeadDetail({ lead }: { lead: Lead }) {
       </div>
 
       {/* tabs + actions */}
-      <div className={`${styles.tabs} mb-[22px]`}>
-        {["Overview", "Communication","Schedule", "Invoices"].map((t, i) => (
-          <div
-            key={t}
-            className={`${styles.tab} ${i === 0 ? styles.active : ""}`}
-          >
-            {t}
-          </div>
-        ))}
-        <div className="ml-auto pb-2">
-          <ActionRow />
-        </div>
-      </div>
+      <LeadDetailTabs
+        actions={<LeadActions />}
+        overview={
+          <>
+            {/* full-width financials band */}
+            <div className={`${styles.card} mb-5 px-[30px] py-[26px]`}>
+              <Financials
+                totalCents={lead.totalCents}
+                currency={lead.currency}
+              />
+            </div>
 
-      {/* full-width financials band */}
-      <div className={`${styles.card} mb-5 px-[30px] py-[26px]`}>
-        <Financials totalCents={lead.totalCents} currency={lead.currency} />
-      </div>
+            {/* two-column rail */}
+            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1fr_360px]">
+              <div className={`${styles.card} px-[26px] py-[22px]`}>
+                <SectionTitle
+                  right={<span className={styles.eyebrow}>All activity</span>}
+                >
+                  Communication timeline
+                </SectionTitle>
+                <Timeline />
+              </div>
 
-      {/* two-column rail */}
-      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1fr_360px]">
-        <div className={`${styles.card} px-[26px] py-[22px]`}>
-          <SectionTitle right={<span className={styles.eyebrow}>All activity</span>}>
-            Communication timeline
-          </SectionTitle>
-          <Timeline />
-        </div>
-
-        <div className="flex flex-col gap-5">
-          <div className={`${styles.card} px-[22px] py-5`}>
-            <SectionTitle>Client</SectionTitle>
-            <ClientCard name={client.name} email={client.email} />
-          </div>
-          <div className={`${styles.card} px-[22px] py-5`}>
-            <SectionTitle
-              right={
-                <Calendar
-                  className="size-[18px] text-[var(--ink-3)]"
-                  strokeWidth={1.9}
-                />
-              }
-            >
-              Scheduled dates
-            </SectionTitle>
-            <ScheduledDates />
-          </div>
-        </div>
-      </div>
+              <div className="flex flex-col gap-5">
+                <div className={`${styles.card} px-[22px] py-5`}>
+                  <SectionTitle>Client</SectionTitle>
+                  <ClientCard name={client.name} email={client.email} />
+                </div>
+                <div className={`${styles.card} px-[22px] py-5`}>
+                  <SectionTitle
+                    right={
+                      <Calendar
+                        className="size-[18px] text-[var(--ink-3)]"
+                        strokeWidth={1.9}
+                      />
+                    }
+                  >
+                    Scheduled dates
+                  </SectionTitle>
+                  <ScheduledDates />
+                </div>
+              </div>
+            </div>
+          </>
+        }
+        communication={
+          <TabPlaceholder>Communication view coming soon.</TabPlaceholder>
+        }
+        schedule={<TabPlaceholder>Schedule view coming soon.</TabPlaceholder>}
+        invoices={<TabPlaceholder>No invoices yet.</TabPlaceholder>}
+      />
     </div>
   );
 }
@@ -207,21 +235,12 @@ function SectionTitle({
   );
 }
 
-function ActionRow() {
+function TabPlaceholder({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex gap-2.5">
-      <button type="button" className={`${styles.btn} ${styles.primary}`}>
-        <FileText className="size-4" strokeWidth={1.9} />
-        Send invoice
-      </button>
-      <button type="button" className={styles.btn}>
-        <MessageSquare className="size-4" strokeWidth={1.9} />
-        Message client
-      </button>
-      <button type="button" className={`${styles.btn} ${styles.ghost}`}>
-        <Flag className="size-4" strokeWidth={1.9} />
-        Update status
-      </button>
+    <div
+      className={`${styles.card} px-[30px] py-[26px] text-[13.5px] text-[var(--ink-2)]`}
+    >
+      {children}
     </div>
   );
 }
@@ -289,7 +308,9 @@ function ClientCard({ name, email }: { name: string; email: string }) {
         </div>
         <div className="min-w-0">
           <div className="text-[14.5px] font-extrabold">{name}</div>
-          <div className="truncate text-[12.5px] text-[var(--ink-2)]">{email}</div>
+          <div className="truncate text-[12.5px] text-[var(--ink-2)]">
+            {email}
+          </div>
         </div>
       </div>
       <div className="flex gap-[9px]">
@@ -338,7 +359,9 @@ function Stat({
       >
         {value}
       </div>
-      <div className="mt-2 text-[12px] font-medium text-[var(--ink-3)]">{sub}</div>
+      <div className="mt-2 text-[12px] font-medium text-[var(--ink-3)]">
+        {sub}
+      </div>
     </div>
   );
 }
