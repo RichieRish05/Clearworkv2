@@ -17,10 +17,7 @@ export async function POST() {
     });
 
     if (!profile?.stripeAccountId) {
-      return NextResponse.json(
-        { error: "no_stripe_account" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "no_stripe_account" }, { status: 400 });
     }
 
     // Login links are single-use and short-lived; mint a fresh one per click.

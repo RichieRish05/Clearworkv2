@@ -38,6 +38,11 @@ export type LeadClient = Prisma.LeadClientModel
  */
 export type Profile = Prisma.ProfileModel
 /**
+ * Model notes
+ * 
+ */
+export type notes = Prisma.notesModel
+/**
  * Model audit_log_entries
  * This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
  * This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.

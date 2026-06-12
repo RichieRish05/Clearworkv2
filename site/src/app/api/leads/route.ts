@@ -4,17 +4,25 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { db } from "@/server/db";
 
+const getQuerySchema = z.object({
+  sort: z.enum(["asc", "desc"]).catch("desc"),
+});
+
 // TO : DO Make this API paginated for large requests
-export async function GET() {
+export async function GET(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
+  const { sort } = getQuerySchema.parse(
+    Object.fromEntries(new URL(req.url).searchParams),
+  );
+
   try {
     const rows = await db.lead.findMany({
       where: { userId: user.id, archivedAt: null },
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: sort },
       select: {
         id: true,
         name: true,
@@ -62,14 +70,18 @@ export async function POST(req: NextRequest) {
   const input = parsed.data;
 
   try {
-    // Upsert the primary client and create the lead in one transaction so a
-    // failed lead create can't leave a half-touched client behind. The primary
-    // is also added to lead_clients so a future "manage clients" view sees a
-    // uniform set across primary + additional.
+
+    // Run a transaction to upsert the primary client and create the lead
     const created = await db.$transaction(async (tx) => {
       const client = await tx.client.upsert({
-        where: { userId_name: { userId: user.id, name: input.clientName } },
-        update: { email: input.clientEmail },
+
+        // Search by the index
+        where: { userId_email: { userId: user.id, email: input.clientEmail } },
+
+        // Update row if it exists
+        update: { name: input.clientName },
+
+        // Create row if it exists
         create: {
           userId: user.id,
           name: input.clientName,

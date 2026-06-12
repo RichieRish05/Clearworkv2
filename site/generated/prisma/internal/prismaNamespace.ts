@@ -394,6 +394,7 @@ export const ModelName = {
   Lead: 'Lead',
   LeadClient: 'LeadClient',
   Profile: 'Profile',
+  notes: 'notes',
   audit_log_entries: 'audit_log_entries',
   custom_oauth_providers: 'custom_oauth_providers',
   flow_state: 'flow_state',
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "client" | "lead" | "leadClient" | "profile" | "audit_log_entries" | "custom_oauth_providers" | "flow_state" | "identities" | "instances" | "mfa_amr_claims" | "mfa_challenges" | "mfa_factors" | "oauth_authorizations" | "oauth_client_states" | "oauth_clients" | "oauth_consents" | "one_time_tokens" | "refresh_tokens" | "saml_providers" | "saml_relay_states" | "schema_migrations" | "sessions" | "sso_domains" | "sso_providers" | "users" | "webauthn_challenges" | "webauthn_credentials"
+    modelProps: "client" | "lead" | "leadClient" | "profile" | "notes" | "audit_log_entries" | "custom_oauth_providers" | "flow_state" | "identities" | "instances" | "mfa_amr_claims" | "mfa_challenges" | "mfa_factors" | "oauth_authorizations" | "oauth_client_states" | "oauth_clients" | "oauth_consents" | "one_time_tokens" | "refresh_tokens" | "saml_providers" | "saml_relay_states" | "schema_migrations" | "sessions" | "sso_domains" | "sso_providers" | "users" | "webauthn_challenges" | "webauthn_credentials"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -729,6 +730,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    notes: {
+      payload: Prisma.$notesPayload<ExtArgs>
+      fields: Prisma.notesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.notesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.notesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        findFirst: {
+          args: Prisma.notesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.notesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        findMany: {
+          args: Prisma.notesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>[]
+        }
+        create: {
+          args: Prisma.notesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        createMany: {
+          args: Prisma.notesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.notesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>[]
+        }
+        delete: {
+          args: Prisma.notesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        update: {
+          args: Prisma.notesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        deleteMany: {
+          args: Prisma.notesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.notesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.notesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>[]
+        }
+        upsert: {
+          args: Prisma.notesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$notesPayload>
+        }
+        aggregate: {
+          args: Prisma.NotesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotes>
+        }
+        groupBy: {
+          args: Prisma.notesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.notesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotesCountAggregateOutputType> | number
         }
       }
     }
@@ -2522,6 +2597,18 @@ export const ProfileScalarFieldEnum = {
 export type ProfileScalarFieldEnum = (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
 
 
+export const NotesScalarFieldEnum = {
+  id: 'id',
+  lead_id: 'lead_id',
+  user_id: 'user_id',
+  body: 'body',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type NotesScalarFieldEnum = (typeof NotesScalarFieldEnum)[keyof typeof NotesScalarFieldEnum]
+
+
 export const Audit_log_entriesScalarFieldEnum = {
   instance_id: 'instance_id',
   id: 'id',
@@ -3288,6 +3375,7 @@ export type GlobalOmitConfig = {
   lead?: Prisma.LeadOmit
   leadClient?: Prisma.LeadClientOmit
   profile?: Prisma.ProfileOmit
+  notes?: Prisma.notesOmit
   audit_log_entries?: Prisma.audit_log_entriesOmit
   custom_oauth_providers?: Prisma.custom_oauth_providersOmit
   flow_state?: Prisma.flow_stateOmit
